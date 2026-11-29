@@ -265,6 +265,12 @@ Please report security bugs found in the source code of the WebberZone Link Warn
 
 == Changelog ==
 
+= 1.7.3 =
+
+**Changed**
+
+* Link warning confirmations now use accessible dialogs.
+
 = 1.7.2 =
 
 Release date: 26 November 2026

@@ -43,6 +43,8 @@ class Frontend_Handler {
 		$settings = wzlw_get_settings();
 		$method   = isset( $settings['warning_method'] ) ? $settings['warning_method'] : 'inline_modal';
 
+		\WebberZone\Link_Warnings\Admin\Dialog::enqueue_assets();
+
 		$rtl_suffix = is_rtl() ? '-rtl' : '';
 		$min_suffix = ( defined( 'SCRIPT_DEBUG' ) && SCRIPT_DEBUG ) ? '' : '.min';
 

@@ -966,11 +966,17 @@
 			if (redirectUrl) {
 				openUrl(redirectUrl, link);
 			} else if (!link.hasAttribute('data-wzlw-signing')) {
-				// Signing failed. While it is still running, the click is ignored.
+				if (!window.wzDialogV1 || !window.wzDialogV1.confirm) return;
 				const message = rule && rule.message ? rule.message : (settings.modalMessage || '');
-				if (window.confirm(message + '\n\n' + destination.href)) {
-					openUrl(destination.href, link);
-				}
+				window.wzDialogV1.confirm({
+					title: settings.modalTitle || 'Leaving this site',
+					message: [message, destination.href].filter(Boolean).join('\n\n'),
+					confirmLabel: settings.continueText || 'Continue',
+					cancelLabel: settings.cancelText || 'Cancel',
+					returnFocusTo: link
+				}).then(function (confirmed) {
+					if (confirmed) openUrl(destination.href, link);
+				});
 			}
 			return;
 		}

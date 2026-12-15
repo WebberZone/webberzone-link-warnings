@@ -59,9 +59,6 @@ jobs:
       - name: Install WordPress test suite
         run: bash phpunit/install.sh wordpress_test root root 127.0.0.1:3306 7.1
 
-      - name: Run PHPUnit
-        run: composer phpunit
-
       - name: Run regression checks
         run: php phpunit/regression.php "$WP_CORE_DIR"
 

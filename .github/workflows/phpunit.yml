@@ -62,6 +62,9 @@ jobs:
       - name: Run PHPUnit
         run: composer phpunit
 
+      - name: Run regression checks
+        run: php phpunit/regression.php "$WP_CORE_DIR"
+
   trunk:
     name: WordPress trunk / PHP 8.5
     if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'

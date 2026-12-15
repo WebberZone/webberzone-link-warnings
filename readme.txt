@@ -271,6 +271,10 @@ Please report security bugs found in the source code of the WebberZone Link Warn
 
 * Link warning confirmations now use accessible dialogs.
 
+**Fixed**
+
+* A redirect link whose signing failed did nothing when the dialog script was unavailable. It now asks with the browser prompt instead.
+
 = 1.7.2 =
 
 Release date: 26 November 2026

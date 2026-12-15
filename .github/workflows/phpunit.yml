@@ -65,6 +65,21 @@ jobs:
       - name: Run regression checks
         run: php phpunit/regression.php "$WP_CORE_DIR"
 
+  modal:
+    name: Modal script tests
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v5
+
+      - name: Set up Node
+        uses: actions/setup-node@v5
+        with:
+          node-version: 24
+
+      - name: Run modal tests
+        run: node --test phpunit/modal.test.js
+
   trunk:
     name: WordPress trunk / PHP 8.5
     if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'

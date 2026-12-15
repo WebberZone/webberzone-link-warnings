@@ -370,6 +370,18 @@ for (const filename of ['modal.js', 'modal.min.js']) {
 		assert.match(asked[0], /Leaving\?/);
 		assert.equal(page.location.href, 'https://brace.test/a%7Bb%7D');
 	});
+	test(`${filename}: a redirect link whose signing failed asks through the dialog when it is loaded`, async () => {
+		const asked = [];
+		const extras = { wzDialogV1: { confirm: (options) => { asked.push(options.message); return Promise.resolve(true); } } };
+		const page = boot(script, { href: 'https://brace.test/a{b}' }, { warningMethod: 'redirect', modalMessage: 'Leaving?' }, '', extras);
+		page.click();
+		await new Promise((resolve) => setTimeout(resolve, 0));
+		assert.equal(page.click(), true, 'the click is held until the visitor confirms');
+		assert.equal(asked.length, 1);
+		assert.match(asked[0], /Leaving\?/);
+		await new Promise((resolve) => setTimeout(resolve, 0));
+		assert.equal(page.location.href, 'https://brace.test/a%7Bb%7D');
+	});
 	test(`${filename}: an author-written excluded marker is ignored`, () => {
 		const page = boot(script, { href: 'https://outside.test/', 'data-wzlw-excluded': 'true' }, { excludedToken: 'tok' });
 		assert.equal(page.link.getAttribute('data-wzlw-excluded'), null);

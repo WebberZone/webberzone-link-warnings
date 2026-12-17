@@ -966,8 +966,12 @@
 			if (redirectUrl) {
 				openUrl(redirectUrl, link);
 			} else if (!link.hasAttribute('data-wzlw-signing')) {
-				if (!window.wzDialogV1 || !window.wzDialogV1.confirm) return;
 				const message = rule && rule.message ? rule.message : (settings.modalMessage || '');
+				if (!window.wzDialogV1 || !window.wzDialogV1.confirm) {
+					// Without the dialog script the link would be dead, so ask with the native prompt.
+					if (window.confirm([message, destination.href].filter(Boolean).join('\n\n'))) openUrl(destination.href, link);
+					return;
+				}
 				window.wzDialogV1.confirm({
 					title: settings.modalTitle || 'Leaving this site',
 					message: [message, destination.href].filter(Boolean).join('\n\n'),

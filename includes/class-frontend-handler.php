@@ -63,7 +63,7 @@ class Frontend_Handler {
 		wp_enqueue_script(
 			'wzlw-modal',
 			WZLW_PLUGIN_URL . 'includes/admin/js/modal' . $min_suffix . '.js',
-			array(),
+			array( \WebberZone\Link_Warnings\Admin\Dialog::SCRIPT_HANDLE ),
 			WZLW_VERSION,
 			true
 		);

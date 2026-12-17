@@ -1,71 +1,66 @@
 msgid ""
 msgstr ""
+"Content-Transfer-Encoding: 8bit\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: \n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"MIME-Version: 1.0\n"
+"PO-Revision-Date: 2026-12-17T11:55:28+00:00\n"
+"POT-Creation-Date: 2026-03-03T18:29:52+00:00\n"
 "Project-Id-Version: WebberZone Link Warnings 1.0.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/webberzone-link-warnings\n"
-"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
-"Language-Team: LANGUAGE <LL@li.org>\n"
-"MIME-Version: 1.0\n"
-"Content-Type: text/plain; charset=UTF-8\n"
-"Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-03-03T18:29:52+00:00\n"
-"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"Language: \n"
-"X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: webberzone-link-warnings\n"
+"X-Generator: WP-CLI 2.12.0\n"
+
+#. Plugin Name of the plugin
+#: webberzone-link-warnings.php:14
+#: includes/admin/class-admin.php:92
+msgid "WebberZone Link Warnings"
+msgstr ""
+
+#. Plugin URI of the plugin
+#: webberzone-link-warnings.php:15
+msgid "https://webberzone.com/plugins/webberzone-link-warnings/"
+msgstr ""
 
 #. Description of the plugin
-#: webberzone-link-warnings.php
+#: webberzone-link-warnings.php:16
 msgid "Enhances accessibility by warning users when links open in new windows or navigate to external sites."
 msgstr ""
 
 #. Author of the plugin
-#: webberzone-link-warnings.php
+#: webberzone-link-warnings.php:18
 msgid "WebberZone"
 msgstr ""
 
 #. Author URI of the plugin
-#: webberzone-link-warnings.php
+#: webberzone-link-warnings.php:19
 msgid "https://webberzone.com/"
 msgstr ""
 
-#: includes/admin/class-settings.php:518
-#: includes/class-content-processor.php:808
-#: includes/class-frontend-handler.php:131
-msgid "(opens in new window)"
+#. translators: %s: Current PHP version
+#: includes/admin/class-activator.php:52
+#, php-format
+msgid "WebberZone Link Warnings requires PHP 7.4 or higher. You are running PHP %s"
 msgstr ""
 
-#: includes/admin/class-settings.php:525
-#: includes/class-content-processor.php:822
-#: includes/class-content-processor.php:834
-#: includes/class-frontend-handler.php:132
-msgid "Opens in a new window"
+#. translators: %s: Current WordPress version
+#: includes/admin/class-activator.php:59
+#, php-format
+msgid "WebberZone Link Warnings requires WordPress 6.6 or higher. You are running WordPress %s"
 msgstr ""
 
-#: includes/admin/class-settings.php:540
-#: includes/class-frontend-handler.php:133
-msgid "You are leaving this site"
+#: includes/admin/class-admin.php:90
+msgid "WebberZone Link Warnings quick links"
 msgstr ""
 
-#: includes/admin/class-settings.php:547
-#: includes/class-frontend-handler.php:134
-msgid "You are about to visit an external website. Continue?"
+#: includes/admin/class-admin.php:91
+msgid "WebberZone Link Warnings admin shortcuts"
 msgstr ""
 
-#: includes/admin/class-settings.php:568
-#: includes/class-frontend-handler.php:137
-#: includes/class-frontend-handler.php:184
-msgid "Continue"
-msgstr ""
-
-#: includes/admin/class-settings.php:575
-#: includes/class-frontend-handler.php:138
-#: includes/class-frontend-handler.php:183
-msgid "Cancel"
-msgstr ""
-
-#: includes/admin/class-settings.php:630
-#: includes/class-redirect-handler.php:379
-msgid "You are being redirected to an external site."
+#: includes/admin/class-admin.php:93
+msgid "Enhance your site's accessibility and user experience."
 msgstr ""
 
 #: includes/admin/class-admin.php:94
@@ -74,19 +69,27 @@ msgstr ""
 
 #: includes/admin/class-admin.php:98
 #: includes/admin/class-settings.php:187
-#: includes/admin/class-settings.php:955
+#: includes/admin/class-settings.php:958
 msgid "Settings"
 msgstr ""
 
 #: includes/admin/class-admin.php:104
-#: includes/admin/class-settings.php:900
-#: includes/admin/class-settings.php:973
+#: includes/admin/class-settings.php:903
+#: includes/admin/class-settings.php:976
 #: includes/admin/sidebar.php:32
 msgid "Support"
 msgstr ""
 
 #: includes/admin/class-admin.php:111
 msgid "More Plugins"
+msgstr ""
+
+#: includes/admin/class-settings-wizard.php:132
+msgid "Welcome to WebberZone Link Warnings"
+msgstr ""
+
+#: includes/admin/class-settings-wizard.php:133
+msgid "Thank you for installing WebberZone Link Warnings! This wizard will help you configure the essential settings to make your external links accessible and user-friendly."
 msgstr ""
 
 #: includes/admin/class-settings-wizard.php:137
@@ -106,7 +109,7 @@ msgid "Configure visual indicators and screen reader text for accessibility."
 msgstr ""
 
 #: includes/admin/class-settings-wizard.php:147
-#: includes/admin/class-settings.php:531
+#: includes/admin/class-settings.php:534
 msgid "Modal Dialog"
 msgstr ""
 
@@ -115,12 +118,16 @@ msgid "Customize the modal dialog text and buttons."
 msgstr ""
 
 #: includes/admin/class-settings-wizard.php:152
-#: includes/admin/class-settings.php:621
+#: includes/admin/class-settings.php:624
 msgid "Redirect Screen"
 msgstr ""
 
 #: includes/admin/class-settings-wizard.php:153
 msgid "Configure the redirect screen message."
+msgstr ""
+
+#: includes/admin/class-settings-wizard.php:196
+msgid "WebberZone Link Warnings Setup Wizard"
 msgstr ""
 
 #: includes/admin/class-settings-wizard.php:197
@@ -153,8 +160,16 @@ msgstr ""
 msgid "Setup Complete!"
 msgstr ""
 
+#: includes/admin/class-settings-wizard.php:205
+msgid "Your WebberZone Link Warnings plugin has been configured successfully. Your external links are now accessible and user-friendly!"
+msgstr ""
+
 #: includes/admin/class-settings-wizard.php:206
 msgid "Go to Settings"
+msgstr ""
+
+#: includes/admin/class-settings-wizard.php:248
+msgid "Welcome to WebberZone Link Warnings! Would you like to run the setup wizard to configure the plugin?"
 msgstr ""
 
 #: includes/admin/class-settings-wizard.php:250
@@ -163,6 +178,12 @@ msgstr ""
 
 #: includes/admin/class-settings-wizard.php:251
 msgid "Skip Setup"
+msgstr ""
+
+#: includes/admin/class-settings.php:186
+#: includes/admin/class-settings.php:188
+#: includes/admin/class-settings.php:223
+msgid "WebberZone Link Warnings Settings"
 msgstr ""
 
 #: includes/admin/class-settings.php:189
@@ -178,6 +199,7 @@ msgid "Save Changes"
 msgstr ""
 
 #: includes/admin/class-settings.php:192
+#: includes/admin/class-settings.php:195
 msgid "Reset all settings"
 msgstr ""
 
@@ -186,182 +208,640 @@ msgid "Do you really want to reset all these settings to their default values?"
 msgstr ""
 
 #: includes/admin/class-settings.php:194
+msgid "Reset settings?"
+msgstr ""
+
+#: includes/admin/class-settings.php:197
 msgid "Modified from default setting"
 msgstr ""
 
 #: includes/admin/class-settings.php:198
-msgid "Choose File"
+msgid "Setting modified from its default value"
 msgstr ""
 
 #: includes/admin/class-settings.php:199
+msgid "Default"
+msgstr ""
+
+#: includes/admin/class-settings.php:200
+msgid "None"
+msgstr ""
+
+#: includes/admin/class-settings.php:201
+msgid "Choose File"
+msgstr ""
+
+#: includes/admin/class-settings.php:202
 msgid "Previously saved"
 msgstr ""
 
-#: includes/admin/class-settings.php:311
-#: includes/admin/class-settings.php:916
-msgid "General"
+#: includes/admin/class-settings.php:203
+msgid "Move item up"
 msgstr ""
 
-#: includes/admin/class-settings.php:312
-msgid "Display"
+#: includes/admin/class-settings.php:204
+msgid "Move item down"
+msgstr ""
+
+#: includes/admin/class-settings.php:205
+msgid "Remove item"
+msgstr ""
+
+#: includes/admin/class-settings.php:224
+msgid "Link Warnings"
 msgstr ""
 
 #: includes/admin/class-settings.php:314
+#: includes/admin/class-settings.php:919
+msgid "General"
+msgstr ""
+
+#: includes/admin/class-settings.php:315
+msgid "Display"
+msgstr ""
+
+#: includes/admin/class-settings.php:316
+#: includes/admin/class-settings.php:801
+msgid "Rules"
+msgstr ""
+
+#: includes/admin/class-settings.php:317
 msgid "Advanced"
 msgstr ""
 
-#: includes/admin/class-settings.php:350
+#: includes/admin/class-settings.php:353
 msgid "Warning Method"
 msgstr ""
 
-#: includes/admin/class-settings.php:355
-msgid "Inline indicators only"
-msgstr ""
-
-#: includes/admin/class-settings.php:356
-#: includes/admin/class-settings.php:848
-msgid "Modal dialog"
-msgstr ""
-
-#: includes/admin/class-settings.php:357
-#: includes/admin/class-settings.php:851
-msgid "Redirect screen"
+#: includes/admin/class-settings.php:354
+msgid "Choose how to warn users about external links. Modal and redirect warnings trigger on click; inline indicators appear next to the link."
 msgstr ""
 
 #: includes/admin/class-settings.php:358
-msgid "Inline indicators + Modal dialog"
+msgid "Inline indicators only"
 msgstr ""
 
 #: includes/admin/class-settings.php:359
+#: includes/admin/class-settings.php:851
+msgid "Modal dialog"
+msgstr ""
+
+#: includes/admin/class-settings.php:360
+#: includes/admin/class-settings.php:854
+msgid "Redirect screen"
+msgstr ""
+
+#: includes/admin/class-settings.php:361
+msgid "Inline indicators + Modal dialog"
+msgstr ""
+
+#: includes/admin/class-settings.php:362
 msgid "Inline indicators + Redirect screen"
 msgstr ""
 
-#: includes/admin/class-settings.php:369
+#: includes/admin/class-settings.php:367
+msgid "Inline Indicator Scope"
+msgstr ""
+
+#: includes/admin/class-settings.php:368
+msgid "Choose which links get warnings. With the second option, modal and redirect warnings also apply to internal links that open in a new tab."
+msgstr ""
+
+#: includes/admin/class-settings.php:372
 msgid "External links only"
 msgstr ""
 
-#: includes/admin/class-settings.php:375
+#: includes/admin/class-settings.php:373
+msgid "External links and internal links opening in a new tab"
+msgstr ""
+
+#: includes/admin/class-settings.php:378
 msgid "Enabled Post Types"
 msgstr ""
 
-#: includes/admin/class-settings.php:376
+#: includes/admin/class-settings.php:379
 msgid "Select post types where link warnings should be enabled."
 msgstr ""
 
-#: includes/admin/class-settings.php:466
+#: includes/admin/class-settings.php:386
+msgid "External Content"
+msgstr ""
+
+#: includes/admin/class-settings.php:393
+msgid "These settings choose where each content source is processed, not whether it is warned. Turn one off and the browser scan still adds the warning after the page loads — server-side processing is the faster and more reliable of the two, so leave these on unless a source conflicts with your theme or another plugin."
+msgstr ""
+
+#: includes/admin/class-settings.php:398
+msgid "Process Widget Output"
+msgstr ""
+
+#: includes/admin/class-settings.php:399
+msgid "Process links in block, text, and custom HTML widgets on the server."
+msgstr ""
+
+#: includes/admin/class-settings.php:405
+msgid "Process Navigation Menus"
+msgstr ""
+
+#: includes/admin/class-settings.php:406
+msgid "Process links in classic navigation menu output on the server."
+msgstr ""
+
+#: includes/admin/class-settings.php:412
+msgid "Process Comments"
+msgstr ""
+
+#: includes/admin/class-settings.php:413
+msgid "Process links in comment text on the server."
+msgstr ""
+
+#: includes/admin/class-settings.php:419
+msgid "Process Block Theme Template Parts"
+msgstr ""
+
+#: includes/admin/class-settings.php:420
+msgid "Process links in rendered block-theme template parts on the server."
+msgstr ""
+
+#: includes/admin/class-settings.php:426
+msgid "Disable Warnings For"
+msgstr ""
+
+#: includes/admin/class-settings.php:427
+msgid "Hide warnings from these logged-in users, for example while you edit your own site. Link attributes and the hidden screen reader text on links that open in a new tab are still added. Visitors who are not logged in always see warnings."
+msgstr ""
+
+#: includes/admin/class-settings.php:446
+msgid "All logged-in users"
+msgstr ""
+
+#: includes/admin/class-settings.php:469
 msgid "Inline Indicators"
 msgstr ""
 
-#: includes/admin/class-settings.php:472
+#: includes/admin/class-settings.php:475
 msgid "Visual Indicator"
 msgstr ""
 
-#: includes/admin/class-settings.php:473
+#: includes/admin/class-settings.php:476
 msgid "Choose what visual indicator to display."
 msgstr ""
 
-#: includes/admin/class-settings.php:477
+#: includes/admin/class-settings.php:480
 msgid "Icon (↗)"
 msgstr ""
 
-#: includes/admin/class-settings.php:478
+#: includes/admin/class-settings.php:481
 msgid "Text"
 msgstr ""
 
-#: includes/admin/class-settings.php:479
+#: includes/admin/class-settings.php:482
 msgid "Icon + text"
 msgstr ""
 
-#: includes/admin/class-settings.php:480
+#: includes/admin/class-settings.php:483
 msgid "None (screen reader only)"
 msgstr ""
 
-#: includes/admin/class-settings.php:515
+#: includes/admin/class-settings.php:488
+msgid "Icon Style"
+msgstr ""
+
+#: includes/admin/class-settings.php:489
+msgid "Choose which icon to display next to external links."
+msgstr ""
+
+#: includes/admin/class-settings.php:496
+msgid "Custom Icon"
+msgstr ""
+
+#: includes/admin/class-settings.php:497
+msgid "Enter your custom icon (only used when \"Custom\" is selected above). You can use Unicode symbols or emojis."
+msgstr ""
+
+#: includes/admin/class-settings.php:504
+msgid "Icon Color"
+msgstr ""
+
+#: includes/admin/class-settings.php:505
+msgid "Choose the color for the icon."
+msgstr ""
+
+#: includes/admin/class-settings.php:511
+msgid "Icon Background Color"
+msgstr ""
+
+#: includes/admin/class-settings.php:512
+msgid "Choose the background color for the icon. Leave empty for transparent."
+msgstr ""
+
+#: includes/admin/class-settings.php:518
 msgid "Indicator Text"
 msgstr ""
 
-#: includes/admin/class-settings.php:516
+#: includes/admin/class-settings.php:519
 msgid "Text displayed next to links (when text indicator is enabled)."
 msgstr ""
 
-#: includes/admin/class-settings.php:522
+#: includes/admin/class-settings.php:521
+#: includes/class-content-processor.php:808
+#: includes/class-frontend-handler.php:133
+msgid "(opens in new window)"
+msgstr ""
+
+#: includes/admin/class-settings.php:525
 msgid "Screen Reader Text"
 msgstr ""
 
-#: includes/admin/class-settings.php:523
+#: includes/admin/class-settings.php:526
 msgid "Hidden text for screen readers."
 msgstr ""
 
-#: includes/admin/class-settings.php:537
+#: includes/admin/class-settings.php:528
+#: includes/class-content-processor.php:822
+#: includes/class-content-processor.php:834
+#: includes/class-frontend-handler.php:134
+msgid "Opens in a new window"
+msgstr ""
+
+#: includes/admin/class-settings.php:540
 msgid "Modal Title"
 msgstr ""
 
-#: includes/admin/class-settings.php:538
+#: includes/admin/class-settings.php:541
 msgid "Title shown in the modal dialog."
 msgstr ""
 
-#: includes/admin/class-settings.php:544
+#: includes/admin/class-settings.php:543
+#: includes/class-frontend-handler.php:135
+msgid "You are leaving this site"
+msgstr ""
+
+#: includes/admin/class-settings.php:547
 msgid "Modal Message"
 msgstr ""
 
-#: includes/admin/class-settings.php:545
+#: includes/admin/class-settings.php:548
 msgid "Message shown in the modal dialog."
 msgstr ""
 
-#: includes/admin/class-settings.php:565
+#: includes/admin/class-settings.php:550
+#: includes/class-frontend-handler.php:136
+msgid "You are about to visit an external website. Continue?"
+msgstr ""
+
+#: includes/admin/class-settings.php:554
+msgid "Download Modal Title"
+msgstr ""
+
+#: includes/admin/class-settings.php:555
+msgid "Title shown when a visitor follows a link to a configured downloadable file type."
+msgstr ""
+
+#: includes/admin/class-settings.php:557
+#: includes/class-frontend-handler.php:137
+msgid "You are about to download a file"
+msgstr ""
+
+#: includes/admin/class-settings.php:561
+msgid "Download Modal Message"
+msgstr ""
+
+#: includes/admin/class-settings.php:562
+msgid "Message shown when a visitor follows a link to a configured downloadable file type."
+msgstr ""
+
+#: includes/admin/class-settings.php:564
+#: includes/class-frontend-handler.php:138
+msgid "This link will download a file. Continue?"
+msgstr ""
+
+#: includes/admin/class-settings.php:568
 msgid "Continue Button Text"
 msgstr ""
 
-#: includes/admin/class-settings.php:566
+#: includes/admin/class-settings.php:569
 msgid "Text for the continue button."
 msgstr ""
 
-#: includes/admin/class-settings.php:572
+#: includes/admin/class-settings.php:571
+#: includes/class-frontend-handler.php:139
+#: includes/class-frontend-handler.php:186
+msgid "Continue"
+msgstr ""
+
+#: includes/admin/class-settings.php:575
 msgid "Cancel Button Text"
 msgstr ""
 
-#: includes/admin/class-settings.php:573
+#: includes/admin/class-settings.php:576
 msgid "Text for the cancel button."
 msgstr ""
 
-#: includes/admin/class-settings.php:627
+#: includes/admin/class-settings.php:578
+#: includes/class-frontend-handler.php:140
+#: includes/class-frontend-handler.php:185
+msgid "Cancel"
+msgstr ""
+
+#: includes/admin/class-settings.php:582
+msgid "Modal Frequency"
+msgstr ""
+
+#: includes/admin/class-settings.php:583
+msgid "How often the modal is shown to the same visitor. Choosing anything other than \"Always\" adds a \"Don't show again\" checkbox to the modal, which is remembered in the visitor's browser."
+msgstr ""
+
+#: includes/admin/class-settings.php:587
+msgid "Always show the modal"
+msgstr ""
+
+#: includes/admin/class-settings.php:588
+msgid "Once per browser session"
+msgstr ""
+
+#: includes/admin/class-settings.php:589
+msgid "Once every N days"
+msgstr ""
+
+#: includes/admin/class-settings.php:594
+msgid "Remember Dismissal For"
+msgstr ""
+
+#: includes/admin/class-settings.php:595
+msgid "Number of days a dismissal is remembered. Only used when the frequency is set to \"Once every N days\"."
+msgstr ""
+
+#: includes/admin/class-settings.php:604
+msgid "Dismissal Scope"
+msgstr ""
+
+#: includes/admin/class-settings.php:605
+msgid "Whether a dismissal applies only to the destination domain the visitor dismissed, or to every external link on the site."
+msgstr ""
+
+#: includes/admin/class-settings.php:609
+msgid "Per destination domain"
+msgstr ""
+
+#: includes/admin/class-settings.php:610
+msgid "All external links"
+msgstr ""
+
+#: includes/admin/class-settings.php:615
+msgid "Don't Show Again Label"
+msgstr ""
+
+#: includes/admin/class-settings.php:616
+msgid "Label for the \"Don't show again\" checkbox in the modal."
+msgstr ""
+
+#: includes/admin/class-settings.php:618
+#: includes/class-frontend-handler.php:165
+msgid "Don't show this warning again"
+msgstr ""
+
+#: includes/admin/class-settings.php:630
 msgid "Redirect Message"
 msgstr ""
 
-#: includes/admin/class-settings.php:628
+#: includes/admin/class-settings.php:631
 msgid "Message shown on the redirect page."
 msgstr ""
 
-#: includes/admin/class-settings.php:634
+#: includes/admin/class-settings.php:633
+#: includes/class-redirect-handler.php:379
+msgid "You are being redirected to an external site."
+msgstr ""
+
+#: includes/admin/class-settings.php:637
 msgid "Redirect Countdown"
 msgstr ""
 
-#: includes/admin/class-settings.php:735
+#: includes/admin/class-settings.php:638
+msgid "Number of seconds before the automatic redirect takes place. Set to 0 to disable the timed redirect and require the user to click the Continue button on the redirect screen."
+msgstr ""
+
+#: includes/admin/class-settings.php:669
+msgid "Link Attributes"
+msgstr ""
+
+#: includes/admin/class-settings.php:675
+msgid "External Links"
+msgstr ""
+
+#: includes/admin/class-settings.php:676
+msgid "Attributes to add to external links. Existing rel values are preserved."
+msgstr ""
+
+#: includes/admin/class-settings.php:683
+msgid "Affiliate Links"
+msgstr ""
+
+#: includes/admin/class-settings.php:684
+msgid "Attributes to add to links marked with the Affiliate Link Class or inside an Affiliate Link Wrapper Class. Existing rel values are preserved."
+msgstr ""
+
+#: includes/admin/class-settings.php:691
+msgid "Affiliate Link Class"
+msgstr ""
+
+#: includes/admin/class-settings.php:692
+msgid "CSS class that marks a specific link as an affiliate link. Add this class directly to an &lt;a&gt; tag. Separate multiple classes with commas."
+msgstr ""
+
+#: includes/admin/class-settings.php:699
+msgid "Affiliate Link Wrapper Class"
+msgstr ""
+
+#: includes/admin/class-settings.php:700
+msgid "CSS class that marks every link inside a wrapper element as an affiliate link. Separate multiple classes with commas."
+msgstr ""
+
+#: includes/admin/class-settings.php:707
+msgid "Download Links"
+msgstr ""
+
+#: includes/admin/class-settings.php:713
+msgid "Downloadable File Extensions"
+msgstr ""
+
+#: includes/admin/class-settings.php:714
+msgid "Comma-separated file extensions that should receive a download warning. Do not include the leading dot. For example: pdf, zip, docx."
+msgstr ""
+
+#: includes/admin/class-settings.php:721
+msgid "Download Warning Scope"
+msgstr ""
+
+#: includes/admin/class-settings.php:722
+msgid "Choose which download links get a download warning. With the second option, files on your own site, including root-relative links such as /wp-content/uploads/file.pdf, are left alone."
+msgstr ""
+
+#: includes/admin/class-settings.php:726
+msgid "All download links"
+msgstr ""
+
+#: includes/admin/class-settings.php:727
+msgid "Download links to external sites only"
+msgstr ""
+
+#: includes/admin/class-settings.php:732
+msgid "Exclusions and Classes"
+msgstr ""
+
+#: includes/admin/class-settings.php:738
 msgid "Excluded Domains"
 msgstr ""
 
-#: includes/admin/class-settings.php:898
+#: includes/admin/class-settings.php:739
+msgid "Enter one domain per line. These domains will be treated as internal (no warning shown). Plain entries (e.g. example.com) match that exact domain only. Use a wildcard entry (e.g. *.example.com) to also exclude subdomains. Add both to exclude everything under a domain."
+msgstr ""
+
+#: includes/admin/class-settings.php:745
+msgid "Suppress Icon Class"
+msgstr ""
+
+#: includes/admin/class-settings.php:746
+msgid "CSS class that suppresses the visual indicator on a specific link. Add this class directly to an &lt;a&gt; tag. Separate multiple classes with commas."
+msgstr ""
+
+#: includes/admin/class-settings.php:753
+msgid "Suppress Icon Wrapper Class"
+msgstr ""
+
+#: includes/admin/class-settings.php:754
+msgid "CSS class that suppresses visual indicators on all links inside a wrapper element. Add this class to any containing element. Separate multiple classes with commas."
+msgstr ""
+
+#: includes/admin/class-settings.php:761
+msgid "Force External Class"
+msgstr ""
+
+#: includes/admin/class-settings.php:762
+msgid "CSS class that forces a specific link to be treated as external. Add this class directly to an &lt;a&gt; tag. Separate multiple classes with commas."
+msgstr ""
+
+#: includes/admin/class-settings.php:769
+msgid "Force External Wrapper Class"
+msgstr ""
+
+#: includes/admin/class-settings.php:770
+msgid "CSS class that forces all links inside a wrapper element to be treated as external. Add this class to any containing element. Separate multiple classes with commas."
+msgstr ""
+
+#: includes/admin/class-settings.php:792
+msgid "Link Rules"
+msgstr ""
+
+#: includes/admin/class-settings.php:794
+msgid "Give links that match a URL pattern their own warning. Rules are checked from top to bottom and the first match wins. Links that match no rule use the settings on the other tabs. <code>*</code> matches any characters. A pattern without a slash matches the whole domain, for example <code>example.com</code> or <code>*.example.com</code> for its subdomains. A pattern with a slash matches the address, for example <code>www.amazon.com/dp/*</code>, and a pattern starting with a slash matches links on this site, for example <code>/go/*</code>. The Suppress Icon class still hides the icon, and the Affiliate and Force External classes override an Exclude rule."
+msgstr ""
+
+#: includes/admin/class-settings.php:806
+msgid "New rule"
+msgstr ""
+
+#: includes/admin/class-settings.php:807
+msgid "Add rule"
+msgstr ""
+
+#: includes/admin/class-settings.php:811
+msgid "URL Pattern"
+msgstr ""
+
+#: includes/admin/class-settings.php:812
+msgid "For example: example.com, *.example.com, example.com/go/* or /go/*"
+msgstr ""
+
+#: includes/admin/class-settings.php:818
+msgid "Action"
+msgstr ""
+
+#: includes/admin/class-settings.php:825
+msgid "Message"
+msgstr ""
+
+#: includes/admin/class-settings.php:826
+msgid "Optional. Replaces the modal or redirect screen message for links that match this rule."
+msgstr ""
+
+#: includes/admin/class-settings.php:852
+msgid "Inline indicator only"
+msgstr ""
+
+#: includes/admin/class-settings.php:853
+msgid "Inline indicator + modal dialog"
+msgstr ""
+
+#: includes/admin/class-settings.php:855
+msgid "Inline indicator + redirect screen"
+msgstr ""
+
+#: includes/admin/class-settings.php:856
+msgid "Exclude (no warning)"
+msgstr ""
+
+#: includes/admin/class-settings.php:868
+msgid "Add rel=\"nofollow\""
+msgstr ""
+
+#: includes/admin/class-settings.php:869
+msgid "Add rel=\"sponsored\""
+msgstr ""
+
+#: includes/admin/class-settings.php:870
+msgid "Add rel=\"ugc\""
+msgstr ""
+
+#: includes/admin/class-settings.php:871
+msgid "Open in a new tab (target=\"_blank\")"
+msgstr ""
+
+#: includes/admin/class-settings.php:872
+msgid "Add rel=\"noopener\" for new-tab links"
+msgstr ""
+
+#: includes/admin/class-settings.php:873
+msgid "Add rel=\"noreferrer\" for new-tab links. This also stops the referrer being sent, which can break referrer-based affiliate attribution."
+msgstr ""
+
+#: includes/admin/class-settings.php:901
 msgid "For more information:"
 msgstr ""
 
-#: includes/admin/class-settings.php:899
+#: includes/admin/class-settings.php:902
 msgid "Plugin Homepage"
 msgstr ""
 
-#: includes/admin/class-settings.php:918
+#: includes/admin/class-settings.php:921
 msgid "Configure the general behavior of the plugin."
 msgstr ""
 
-#: includes/admin/class-settings.php:919
+#: includes/admin/class-settings.php:922
 msgid "Choose your preferred warning method and which links should be processed."
 msgstr ""
 
-#: includes/admin/class-settings.php:974
+#. translators: 1: WebberZone Link Warnings link, 2: Plugin rating link
+#: includes/admin/class-settings.php:939
+#, php-format
+msgid "Thank you for using <a href=\"%1$s\" target=\"_blank\" rel=\"noopener noreferrer\">WebberZone Link Warnings</a>! Please <a href=\"%2$s\" target=\"_blank\" rel=\"noopener noreferrer\">rate us</a> on WordPress.org"
+msgstr ""
+
+#: includes/admin/class-settings.php:977
 msgid "Donate"
+msgstr ""
+
+#: includes/admin/sidebar.php:15
+msgid "Support WebberZone Link Warnings"
 msgstr ""
 
 #: includes/admin/sidebar.php:18
 msgid "Quick links"
+msgstr ""
+
+#: includes/admin/sidebar.php:24
+msgid "WebberZone Link Warnings homepage"
 msgstr ""
 
 #: includes/admin/sidebar.php:28
@@ -388,8 +868,12 @@ msgstr ""
 msgid "Follow us"
 msgstr ""
 
-#: includes/class-frontend-handler.php:169
+#: includes/class-frontend-handler.php:171
 msgid "Close dialog"
+msgstr ""
+
+#: includes/class-frontend-handler.php:177
+msgid "External URL:"
 msgstr ""
 
 #: includes/templates/redirect-screen.php:48
@@ -412,109 +896,6 @@ msgstr ""
 #: includes/templates/redirect-screen.php:81
 #, php-format
 msgid "Redirecting automatically in %s seconds..."
-msgstr ""
-
-#. Plugin Name of the plugin
-#: webberzone-link-warnings.php
-#: includes/admin/class-admin.php:92
-msgid "WebberZone Link Warnings"
-msgstr ""
-
-#. Plugin URI of the plugin
-#: webberzone-link-warnings.php
-msgid "https://webberzone.com/plugins/webberzone-link-warnings/"
-msgstr ""
-
-#. translators: %s: Current PHP version
-#: includes/admin/class-activator.php:52
-#, php-format
-msgid "WebberZone Link Warnings requires PHP 7.4 or higher. You are running PHP %s"
-msgstr ""
-
-#. translators: %s: Current WordPress version
-#: includes/admin/class-activator.php:59
-#, php-format
-msgid "WebberZone Link Warnings requires WordPress 6.6 or higher. You are running WordPress %s"
-msgstr ""
-
-#: includes/admin/class-admin.php:90
-msgid "WebberZone Link Warnings quick links"
-msgstr ""
-
-#: includes/admin/class-admin.php:91
-msgid "WebberZone Link Warnings admin shortcuts"
-msgstr ""
-
-#: includes/admin/class-admin.php:93
-msgid "Enhance your site's accessibility and user experience."
-msgstr ""
-
-#: includes/admin/class-settings-wizard.php:132
-msgid "Welcome to WebberZone Link Warnings"
-msgstr ""
-
-#: includes/admin/class-settings-wizard.php:133
-msgid "Thank you for installing WebberZone Link Warnings! This wizard will help you configure the essential settings to make your external links accessible and user-friendly."
-msgstr ""
-
-#: includes/admin/class-settings-wizard.php:196
-msgid "WebberZone Link Warnings Setup Wizard"
-msgstr ""
-
-#: includes/admin/class-settings-wizard.php:205
-msgid "Your WebberZone Link Warnings plugin has been configured successfully. Your external links are now accessible and user-friendly!"
-msgstr ""
-
-#: includes/admin/class-settings-wizard.php:248
-msgid "Welcome to WebberZone Link Warnings! Would you like to run the setup wizard to configure the plugin?"
-msgstr ""
-
-#: includes/admin/class-settings.php:186
-#: includes/admin/class-settings.php:188
-#: includes/admin/class-settings.php:220
-msgid "WebberZone Link Warnings Settings"
-msgstr ""
-
-#. translators: 1: WebberZone Link Warnings link, 2: Plugin rating link
-#: includes/admin/class-settings.php:936
-#, php-format
-msgid "Thank you for using <a href=\"%1$s\" target=\"_blank\" rel=\"noopener noreferrer\">WebberZone Link Warnings</a>! Please <a href=\"%2$s\" target=\"_blank\" rel=\"noopener noreferrer\">rate us</a> on WordPress.org"
-msgstr ""
-
-#: includes/admin/sidebar.php:24
-msgid "WebberZone Link Warnings homepage"
-msgstr ""
-
-#: includes/admin/class-settings.php:485
-msgid "Icon Style"
-msgstr ""
-
-#: includes/admin/class-settings.php:486
-msgid "Choose which icon to display next to external links."
-msgstr ""
-
-#: includes/admin/class-settings.php:493
-msgid "Custom Icon"
-msgstr ""
-
-#: includes/admin/class-settings.php:494
-msgid "Enter your custom icon (only used when \"Custom\" is selected above). You can use Unicode symbols or emojis."
-msgstr ""
-
-#: includes/admin/class-settings.php:501
-msgid "Icon Color"
-msgstr ""
-
-#: includes/admin/class-settings.php:502
-msgid "Choose the color for the icon."
-msgstr ""
-
-#: includes/admin/class-settings.php:508
-msgid "Icon Background Color"
-msgstr ""
-
-#: includes/admin/class-settings.php:509
-msgid "Choose the background color for the icon. Leave empty for transparent."
 msgstr ""
 
 #: includes/util/class-icon-helper.php:33
@@ -547,380 +928,4 @@ msgstr ""
 
 #: includes/util/class-icon-helper.php:40
 msgid "Custom (enter below)"
-msgstr ""
-
-#: includes/admin/class-settings.php:221
-msgid "Link Warnings"
-msgstr ""
-
-#: includes/admin/class-settings.php:351
-msgid "Choose how to warn users about external links. Modal and redirect warnings trigger on click; inline indicators appear next to the link."
-msgstr ""
-
-#: includes/admin/class-settings.php:364
-msgid "Inline Indicator Scope"
-msgstr ""
-
-#: includes/admin/class-settings.php:370
-msgid "External links and internal links opening in a new tab"
-msgstr ""
-
-#: includes/admin/class-settings.php:635
-msgid "Number of seconds before the automatic redirect takes place. Set to 0 to disable the timed redirect and require the user to click the Continue button on the redirect screen."
-msgstr ""
-
-#: includes/admin/class-settings.php:742
-msgid "Suppress Icon Class"
-msgstr ""
-
-#: includes/admin/class-settings.php:750
-msgid "Suppress Icon Wrapper Class"
-msgstr ""
-
-#: includes/admin/class-settings.php:758
-msgid "Force External Class"
-msgstr ""
-
-#: includes/admin/class-settings.php:766
-msgid "Force External Wrapper Class"
-msgstr ""
-
-#: includes/admin/sidebar.php:15
-msgid "Support WebberZone Link Warnings"
-msgstr ""
-
-#: includes/class-frontend-handler.php:175
-msgid "External URL:"
-msgstr ""
-
-#: includes/admin/class-settings.php:736
-msgid "Enter one domain per line. These domains will be treated as internal (no warning shown). Plain entries (e.g. example.com) match that exact domain only. Use a wildcard entry (e.g. *.example.com) to also exclude subdomains. Add both to exclude everything under a domain."
-msgstr ""
-
-#: includes/admin/class-settings.php:743
-msgid "CSS class that suppresses the visual indicator on a specific link. Add this class directly to an &lt;a&gt; tag. Separate multiple classes with commas."
-msgstr ""
-
-#: includes/admin/class-settings.php:751
-msgid "CSS class that suppresses visual indicators on all links inside a wrapper element. Add this class to any containing element. Separate multiple classes with commas."
-msgstr ""
-
-#: includes/admin/class-settings.php:759
-msgid "CSS class that forces a specific link to be treated as external. Add this class directly to an &lt;a&gt; tag. Separate multiple classes with commas."
-msgstr ""
-
-#: includes/admin/class-settings.php:767
-msgid "CSS class that forces all links inside a wrapper element to be treated as external. Add this class to any containing element. Separate multiple classes with commas."
-msgstr ""
-
-#: includes/admin/class-settings.php:615
-#: includes/class-frontend-handler.php:163
-msgid "Don't show this warning again"
-msgstr ""
-
-#: includes/admin/class-settings.php:195
-msgid "Setting modified from its default value"
-msgstr ""
-
-#: includes/admin/class-settings.php:196
-msgid "Default"
-msgstr ""
-
-#: includes/admin/class-settings.php:197
-msgid "None"
-msgstr ""
-
-#: includes/admin/class-settings.php:579
-msgid "Modal Frequency"
-msgstr ""
-
-#: includes/admin/class-settings.php:580
-msgid "How often the modal is shown to the same visitor. Choosing anything other than \"Always\" adds a \"Don't show again\" checkbox to the modal, which is remembered in the visitor's browser."
-msgstr ""
-
-#: includes/admin/class-settings.php:584
-msgid "Always show the modal"
-msgstr ""
-
-#: includes/admin/class-settings.php:585
-msgid "Once per browser session"
-msgstr ""
-
-#: includes/admin/class-settings.php:586
-msgid "Once every N days"
-msgstr ""
-
-#: includes/admin/class-settings.php:591
-msgid "Remember Dismissal For"
-msgstr ""
-
-#: includes/admin/class-settings.php:592
-msgid "Number of days a dismissal is remembered. Only used when the frequency is set to \"Once every N days\"."
-msgstr ""
-
-#: includes/admin/class-settings.php:601
-msgid "Dismissal Scope"
-msgstr ""
-
-#: includes/admin/class-settings.php:602
-msgid "Whether a dismissal applies only to the destination domain the visitor dismissed, or to every external link on the site."
-msgstr ""
-
-#: includes/admin/class-settings.php:606
-msgid "Per destination domain"
-msgstr ""
-
-#: includes/admin/class-settings.php:607
-msgid "All external links"
-msgstr ""
-
-#: includes/admin/class-settings.php:612
-msgid "Don't Show Again Label"
-msgstr ""
-
-#: includes/admin/class-settings.php:613
-msgid "Label for the \"Don't show again\" checkbox in the modal."
-msgstr ""
-
-#: includes/admin/class-settings.php:666
-msgid "Link Attributes"
-msgstr ""
-
-#: includes/admin/class-settings.php:672
-msgid "External Links"
-msgstr ""
-
-#: includes/admin/class-settings.php:673
-msgid "Attributes to add to external links. Existing rel values are preserved."
-msgstr ""
-
-#: includes/admin/class-settings.php:680
-msgid "Affiliate Links"
-msgstr ""
-
-#: includes/admin/class-settings.php:681
-msgid "Attributes to add to links marked with the Affiliate Link Class or inside an Affiliate Link Wrapper Class. Existing rel values are preserved."
-msgstr ""
-
-#: includes/admin/class-settings.php:688
-msgid "Affiliate Link Class"
-msgstr ""
-
-#: includes/admin/class-settings.php:689
-msgid "CSS class that marks a specific link as an affiliate link. Add this class directly to an &lt;a&gt; tag. Separate multiple classes with commas."
-msgstr ""
-
-#: includes/admin/class-settings.php:696
-msgid "Affiliate Link Wrapper Class"
-msgstr ""
-
-#: includes/admin/class-settings.php:697
-msgid "CSS class that marks every link inside a wrapper element as an affiliate link. Separate multiple classes with commas."
-msgstr ""
-
-#: includes/admin/class-settings.php:729
-msgid "Exclusions and Classes"
-msgstr ""
-
-#: includes/admin/class-settings.php:865
-msgid "Add rel=\"nofollow\""
-msgstr ""
-
-#: includes/admin/class-settings.php:866
-msgid "Add rel=\"sponsored\""
-msgstr ""
-
-#: includes/admin/class-settings.php:867
-msgid "Add rel=\"ugc\""
-msgstr ""
-
-#: includes/admin/class-settings.php:868
-msgid "Open in a new tab (target=\"_blank\")"
-msgstr ""
-
-#: includes/admin/class-settings.php:869
-msgid "Add rel=\"noopener\" for new-tab links"
-msgstr ""
-
-#: includes/admin/class-settings.php:870
-msgid "Add rel=\"noreferrer\" for new-tab links. This also stops the referrer being sent, which can break referrer-based affiliate attribution."
-msgstr ""
-
-#: includes/admin/class-settings.php:383
-msgid "External Content"
-msgstr ""
-
-#: includes/admin/class-settings.php:395
-msgid "Process Widget Output"
-msgstr ""
-
-#: includes/admin/class-settings.php:396
-msgid "Process links in block, text, and custom HTML widgets on the server."
-msgstr ""
-
-#: includes/admin/class-settings.php:402
-msgid "Process Navigation Menus"
-msgstr ""
-
-#: includes/admin/class-settings.php:403
-msgid "Process links in classic navigation menu output on the server."
-msgstr ""
-
-#: includes/admin/class-settings.php:409
-msgid "Process Comments"
-msgstr ""
-
-#: includes/admin/class-settings.php:410
-msgid "Process links in comment text on the server."
-msgstr ""
-
-#: includes/admin/class-settings.php:416
-msgid "Process Block Theme Template Parts"
-msgstr ""
-
-#: includes/admin/class-settings.php:417
-msgid "Process links in rendered block-theme template parts on the server."
-msgstr ""
-
-#: includes/admin/class-settings.php:551
-msgid "Download Modal Title"
-msgstr ""
-
-#: includes/admin/class-settings.php:552
-msgid "Title shown when a visitor follows a link to a configured downloadable file type."
-msgstr ""
-
-#: includes/admin/class-settings.php:554
-#: includes/class-frontend-handler.php:135
-msgid "You are about to download a file"
-msgstr ""
-
-#: includes/admin/class-settings.php:558
-msgid "Download Modal Message"
-msgstr ""
-
-#: includes/admin/class-settings.php:559
-msgid "Message shown when a visitor follows a link to a configured downloadable file type."
-msgstr ""
-
-#: includes/admin/class-settings.php:561
-#: includes/class-frontend-handler.php:136
-msgid "This link will download a file. Continue?"
-msgstr ""
-
-#: includes/admin/class-settings.php:704
-msgid "Download Links"
-msgstr ""
-
-#: includes/admin/class-settings.php:710
-msgid "Downloadable File Extensions"
-msgstr ""
-
-#: includes/admin/class-settings.php:711
-msgid "Comma-separated file extensions that should receive a download warning. Do not include the leading dot. For example: pdf, zip, docx."
-msgstr ""
-
-#: includes/admin/class-settings.php:390
-msgid "These settings choose where each content source is processed, not whether it is warned. Turn one off and the browser scan still adds the warning after the page loads — server-side processing is the faster and more reliable of the two, so leave these on unless a source conflicts with your theme or another plugin."
-msgstr ""
-
-#: includes/admin/class-settings.php:200
-msgid "Move item up"
-msgstr ""
-
-#: includes/admin/class-settings.php:201
-msgid "Move item down"
-msgstr ""
-
-#: includes/admin/class-settings.php:202
-msgid "Remove item"
-msgstr ""
-
-#: includes/admin/class-settings.php:313
-#: includes/admin/class-settings.php:798
-msgid "Rules"
-msgstr ""
-
-#: includes/admin/class-settings.php:365
-msgid "Choose which links get warnings. With the second option, modal and redirect warnings also apply to internal links that open in a new tab."
-msgstr ""
-
-#: includes/admin/class-settings.php:423
-msgid "Disable Warnings For"
-msgstr ""
-
-#: includes/admin/class-settings.php:424
-msgid "Hide warnings from these logged-in users, for example while you edit your own site. Link attributes and the hidden screen reader text on links that open in a new tab are still added. Visitors who are not logged in always see warnings."
-msgstr ""
-
-#: includes/admin/class-settings.php:443
-msgid "All logged-in users"
-msgstr ""
-
-#: includes/admin/class-settings.php:718
-msgid "Download Warning Scope"
-msgstr ""
-
-#: includes/admin/class-settings.php:719
-msgid "Choose which download links get a download warning. With the second option, files on your own site, including root-relative links such as /wp-content/uploads/file.pdf, are left alone."
-msgstr ""
-
-#: includes/admin/class-settings.php:723
-msgid "All download links"
-msgstr ""
-
-#: includes/admin/class-settings.php:724
-msgid "Download links to external sites only"
-msgstr ""
-
-#: includes/admin/class-settings.php:789
-msgid "Link Rules"
-msgstr ""
-
-#: includes/admin/class-settings.php:803
-msgid "New rule"
-msgstr ""
-
-#: includes/admin/class-settings.php:804
-msgid "Add rule"
-msgstr ""
-
-#: includes/admin/class-settings.php:808
-msgid "URL Pattern"
-msgstr ""
-
-#: includes/admin/class-settings.php:809
-msgid "For example: example.com, *.example.com, example.com/go/* or /go/*"
-msgstr ""
-
-#: includes/admin/class-settings.php:815
-msgid "Action"
-msgstr ""
-
-#: includes/admin/class-settings.php:822
-msgid "Message"
-msgstr ""
-
-#: includes/admin/class-settings.php:823
-msgid "Optional. Replaces the modal or redirect screen message for links that match this rule."
-msgstr ""
-
-#: includes/admin/class-settings.php:849
-msgid "Inline indicator only"
-msgstr ""
-
-#: includes/admin/class-settings.php:850
-msgid "Inline indicator + modal dialog"
-msgstr ""
-
-#: includes/admin/class-settings.php:852
-msgid "Inline indicator + redirect screen"
-msgstr ""
-
-#: includes/admin/class-settings.php:853
-msgid "Exclude (no warning)"
-msgstr ""
-
-#: includes/admin/class-settings.php:791
-msgid "Give links that match a URL pattern their own warning. Rules are checked from top to bottom and the first match wins. Links that match no rule use the settings on the other tabs. <code>*</code> matches any characters. A pattern without a slash matches the whole domain, for example <code>example.com</code> or <code>*.example.com</code> for its subdomains. A pattern with a slash matches the address, for example <code>www.amazon.com/dp/*</code>, and a pattern starting with a slash matches links on this site, for example <code>/go/*</code>. The Suppress Icon class still hides the icon, and the Affiliate and Force External classes override an Exclude rule."
 msgstr ""

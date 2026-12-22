@@ -5,7 +5,6 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 ## Response Rules
 
 - Return only the changed function or section, not the full file
-- No explanation unless asked
 - No out-of-scope suggestions
 - Skip preamble and trailing summaries
 
@@ -24,7 +23,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Plugin Overview
 
-**WebberZone Link Warnings** (v1.7.2) adds configurable warnings to external/affiliate links or any URL pattern, showing a modal countdown or inline icon before the visitor leaves. Namespace: `WebberZone\Link_Warnings`. Constants: `WZLW_VERSION`, `WZLW_PLUGIN_FILE`, `WZLW_PLUGIN_DIR`, `WZLW_PLUGIN_URL`, `WZLW_PLUGIN_BASENAME`. Requires WordPress 6.6+, PHP 7.4+. No Freemius.
+**WebberZone Link Warnings** adds configurable warnings to external/affiliate links or any URL pattern, showing a modal countdown or inline icon before the visitor leaves. Namespace: `WebberZone\Link_Warnings`. Constants: `WZLW_VERSION`, `WZLW_PLUGIN_FILE`, `WZLW_PLUGIN_DIR`, `WZLW_PLUGIN_URL`, `WZLW_PLUGIN_BASENAME`. Requires WordPress 6.6+, PHP 7.4+. No Freemius.
 
 Settings prefix/key: `wzlw` / `wzlw_settings` (wp_options). Access via `wzlw_get_option($key)` / `wzlw_get_settings()`.
 
@@ -145,4 +144,4 @@ The Settings API (`includes/admin/settings/*.php`) and Admin Banner (`includes/a
 
 ## Versioning
 
-WordPress-style: once a version is released (matches `Stable tag`/git tag), all further changes — code, `@since`, changelog — go in the next version: `X.Y.(Z+1)` for fixes, `X.(Y+1).0` for features/deprecations. Never `X+1.0.0`. Full rule: [../CLAUDE.md](../CLAUDE.md#versioning).
+WordPress-style: once a version is released (matches `Stable tag`/git tag), all further changes — code, `@since`, changelog — go in the next version: `X.Y.(Z+1)` for fixes, `X.(Y+1).0` for features/deprecations. Never `X+1.0.0`. Full rule: the `webberzone-release` skill.

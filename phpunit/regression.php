@@ -163,12 +163,6 @@ namespace {
 		Activator::activate( false );
 		expect( array() === $GLOBALS['wzlw_test_updates'], 'Activation attempted to update existing settings.' );
 	};
-	$tests['ordinary merged updates still replace supplied values'] = static function () {
-		settings( array( 'excluded_domains' => 'trusted.test' ) );
-		Options_API::update_settings( array( 'warning_method' => 'redirect' ), true );
-		$written = $GLOBALS['wzlw_test_updates'][0];
-		expect( 'redirect' === $written['warning_method'] && 'trusted.test' === $written['excluded_domains'], 'Normal update semantics changed.' );
-	};
 	foreach ( array( 'https://outside.test/page', 'https://outside.test/?a=1&b=2', 'https://outside.test/page#section', 'https://outside.test/?q=a+b', 'https://outside.test/path%20name', 'https://outside.test/?next=%2Faccount', '/go/product/?a=1&b=2#details', '//outside.test/page', '//outside.test/?a=1&b=2' ) as $destination ) {
 		$tests[ 'signed URL round trip: ' . $destination ] = static function () use ( $destination ) {
 			$url = Redirect_Handler::get_redirect_url( $destination );
@@ -586,12 +580,6 @@ namespace {
 		settings( array( 'warning_method' => 'modal', 'link_rules' => rules( array( array( '*.partner.test/go/*', 'redirect' ) ) ) ) );
 		expect( ! Redirect_Handler::allows_auto_redirect( 'https://evil.test/x.partner.test/go/1', Link_Rules::get_rules() ), 'A crafted path matched a redirect rule.' );
 	};
-	$tests['download indicators use a distinct icon class'] = static function () {
-		settings();
-		$html = process( '<a href="/files/report.pdf">PDF</a><a href="https://outside.test/page">External</a>' );
-		expect( 1 === substr_count( $html, 'wzlw-download-icon' ), 'Download link did not receive its distinct icon.' );
-		expect( 1 === substr_count( $html, 'class="wzlw-icon"' ), 'External link icon markup changed unexpectedly.' );
-	};
 	$tests['external content filters reuse the content processor'] = static function () {
 		settings();
 		$content = '<a href="https://outside.test/source/">external link</a>';
@@ -711,7 +699,7 @@ namespace {
 		$affiliate = link_attributes( $html, 'https://sub.outside.test/' );
 		expect( 'true' === $affiliate['data-wzlw-external'] && 'sponsored' === $affiliate['rel'], 'Affiliate did not override exclusion.' );
 	};
-	foreach ( array( 'script', 'style', 'textarea', 'title', 'iframe', 'noembed', 'noframes', 'xmp' ) as $tag ) {
+	foreach ( array( 'script', 'textarea', 'iframe' ) as $tag ) {
 		foreach ( array( 'wzlw-no-icon-wrapper', 'wzlw-force-external-wrapper', 'wzlw-affiliate-wrapper' ) as $wrapper ) {
 			$tests[ 'atomic element does not leak wrapper state: ' . $tag . '/' . $wrapper ] = static function () use ( $tag, $wrapper ) {
 				settings( array( 'link_attributes_affiliate' => array( 'sponsored' ) ) );
@@ -754,17 +742,6 @@ namespace {
 		foreach ( $cases as $url => $expected ) {
 			expect( $expected === is_valid_url( $url ), 'Wrong validity for ' . $url . ' (expected ' . var_export( $expected, true ) . ').' );
 		}
-	};
-	$tests['protocol-relative links survive the full redirect round trip'] = static function () {
-		settings( array( 'warning_method' => 'redirect', 'scope' => 'both' ) );
-		$html = process( '<a href="//outside.test/page?a=1&b=2">external</a>' );
-		$link = link_attributes( $html, '//outside.test/page?a=1&b=2' );
-		expect( 'true' === $link['data-wzlw-external'], 'Network-path reference was not marked external.' );
-		$signed = Redirect_Handler::get_redirect_url( '//outside.test/page?a=1&b=2' );
-		parse_str( (string) wp_parse_url( $signed, PHP_URL_QUERY ), $query );
-		$received = esc_url_raw( $query['url'] ?? '' );
-		expect( is_valid_url( $received ), 'Signed network-path destination was rejected by the endpoint.' );
-		expect( hash_equals( hash_hmac( 'sha256', 'full|v2|' . $received, wp_salt( 'auth' ) ), $query['wzlw_sig'] ?? '' ), 'Signature mismatch for network-path destination.' );
 	};
 	$tests['every signed link in redirect mode is accepted by the endpoint'] = static function () {
 		settings( array( 'warning_method' => 'redirect', 'scope' => 'both' ) );

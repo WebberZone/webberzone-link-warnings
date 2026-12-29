@@ -258,8 +258,8 @@ class Metabox_API {
 
 			echo '<tr>';
 			$name = wp_kses_post( $args['name'] );
-			if ( 'select' === $type ) {
-				$name = sprintf( '<label for="%s">%s</label>', esc_attr( $this->settings_key . '-' . sanitize_key( $id ) ), $name );
+			if ( in_array( $type, array( 'checkbox', 'csv', 'datetime', 'number', 'numbercsv', 'postids', 'select', 'text', 'textarea' ), true ) ) {
+				$name = sprintf( '<label for="%s">%s</label>', esc_attr( $settings_form->get_field_id( $args ) ), $name );
 			}
 			echo '<th scope="row">' . $name . '</th>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 			echo '<td>';

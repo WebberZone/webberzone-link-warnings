@@ -99,7 +99,7 @@ For each `<a>` tag in the output, the plugin:
 5. Applies scope rules: external links only, or external links plus internal `target="_blank"` links. A link that just gained `target="_blank"` from step 4 is included here.
 6. Adds CSS classes (`wzlw-processed`, `wzlw-external`) for styling.
 7. For links that open in a new tab, appends the configured screen reader text to any existing `aria-label` attribute.
-8. For modal and redirect methods, adds `data-wzlw-url` and either `data-wzlw-external` (external links) or `data-wzlw-blank` (processed non-external links opening in a new tab): plus `data-wzlw-download` for configured download links and `data-wzlw-redirect-url` for the redirect methods specifically. These attributes are used by the frontend JavaScript.
+8. For modal and redirect methods, adds `data-wzlw-url` and either `data-wzlw-external` (external links) or `data-wzlw-blank` (processed non-external links opening in a new tab), plus `data-wzlw-download` for configured download links and `data-wzlw-redirect-url` for the redirect methods specifically. These attributes are used by the frontend JavaScript.
 9. For inline methods, appends the configured visual indicator markup inside the link. New-tab links also receive hidden screen reader text. Suppressed indicators and icon-only links can receive only the hidden text.
 
 When enabled, separate server-side filters also process block, Text, and Custom HTML widgets, classic navigation menus, displayed comment text, and complete block-theme template parts. Each source has its own toggle in the **External Content** section of the **General** tab. The filters reuse the same link classification, exclusions, indicators, and warning methods as post content.

@@ -68,8 +68,6 @@ function wzlw_delete_data() { // phpcs:ignore WordPress.NamingConventions.Prefix
 	delete_transient( 'wzlw_activation_redirect' );
 	delete_transient( 'wzlw_show_wizard_activation_redirect' );
 
-	// Flush rewrite rules.
-	global $wp_rewrite;
-	$wp_rewrite->init();
-	flush_rewrite_rules();
+	// Rules rebuild on the next request; flushing inside switch_to_blog() saves the wrong ones.
+	delete_option( 'rewrite_rules' );
 }

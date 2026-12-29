@@ -285,7 +285,7 @@ Release date: 30 December 2026
 **Fixed**
 
 * The redirect screen could return a 404 error after activating the plugin.
-* Network deactivation could save the wrong rewrite rules on subsites.
+* Network activating, deactivating or deleting the plugin could break some permalinks on subsites.
 * Pressing Enter in the setup wizard went back a step instead of forward.
 * Links to a specific settings tab opened the first tab instead.
 * Some settings screen text could not be translated.

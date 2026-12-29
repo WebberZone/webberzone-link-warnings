@@ -409,7 +409,7 @@ These attributes describe processed links. Treat them as plugin-managed output r
 | `data-wzlw-download` | Marks configured download classification. |
 | `data-wzlw-redirect-url` | Signed redirect endpoint URL. |
 | `data-wzlw-rule` | ID of the matching warning rule. |
-| `data-wzlw-method` | Warning method assigned by that rule. |
+| `data-wzlw-method` | Warning method assigned by that rule, or by the **Force modal** post override. |
 | `data-wzlw-excluded` | Per-request token preserving a PHP exclusion in the browser scan. |
 | `data-wzlw-token` | Per-request token paired with `wzlw-processed` to identify PHP-processed markup. |
 | `data-wzlw-indicator` | Per-request token that prevents duplicate indicator insertion during repeated PHP processing. |
@@ -437,5 +437,6 @@ Styles use `-rtl` variants when `is_rtl()` is true. Minified variants load unles
 | --- | --- | --- |
 | `wzlw-modal` | `includes/admin/js/modal.js` | Sitewide link scan, modal handling, signing requests, and redirect navigation. |
 | `wzlw-redirect` | `includes/assets/js/redirect.js` | Redirect-page countdown. |
+| `wzlw-link-format` | `includes/admin/js/link-format.js` | Block editor link options. |
 
 Minified variants load unless `SCRIPT_DEBUG` is enabled. For template overrides, see [Customizing the redirect screen](https://webberzone.com/support/knowledgebase/customising-the-redirect-screen/).

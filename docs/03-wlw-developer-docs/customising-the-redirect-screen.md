@@ -57,7 +57,7 @@ The destination is passed through `esc_url_raw()` before signing. Signatures pro
 
 `Redirect_Handler::is_valid_url()` accepts a destination in any of these forms:
 
-- **Root-relative paths** with no host and no scheme (e.g. `/go/product/`) (treated as same-site and valid on their own. This covers cloaked affiliate redirect links marked with the Affiliate Link Class or Affiliate Link Wrapper Class, which point at internal paths. A scheme-bearing but host-less value (e.g. `http:evil.com`) is deliberately rejected here, since browsers resolve that against a remote host when the scheme differs from the page's) an authority-less path is only trusted when the scheme is absent too.
+- **Root-relative paths** with no host and no scheme, such as `/go/product/`. These are same-site and valid. They cover cloaked affiliate links marked with the Affiliate Link Class or Affiliate Link Wrapper Class. A value with a scheme but no host, such as `http:evil.com`, is rejected, because browsers can resolve it against a remote host.
 - **Network-path references** such as `//example.com/page`, which have a host but no scheme.
 - **Absolute `http` and `https` URLs** that pass `filter_var()` with `FILTER_VALIDATE_URL`. Same-site absolute URLs are valid because force-external and internal `target="_blank"` links can also use the redirect screen.
 

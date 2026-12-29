@@ -98,7 +98,32 @@ Most page caches skip logged-in users. If yours caches pages for logged-in users
 
 **Display tab**
 
-The Display tab is divided into three sections: Inline Indicators, Modal Dialog, and Redirect Screen.
+The Display tab is divided into four sections: Affiliate Disclosure, Inline Indicators, Modal Dialog, and Redirect Screen.
+
+**Affiliate Disclosure**
+
+## Disclosure Position
+
+Adds an affiliate disclosure notice to post content that has at least one affiliate link. A link counts when it has the Affiliate Link Class, sits inside the Affiliate Link Wrapper Class, or the post treats its links as affiliate.
+
+| Value | Label |
+|---|---|
+| `none` | Do not show |
+| `top` | Top of the content |
+| `before_link` | Before the first affiliate link |
+| `bottom` | Bottom of the content |
+
+**Default:** `none`
+**Setting key:** `affiliate_disclosure_position`
+
+The notice appears on the post's own page, for enabled post types. It does not appear on blog or archive listings, or in feeds, excerpts, widgets, or menus. **Before the first affiliate link** places it above the outermost block that holds the link, so a link inside a Group or Columns block puts the notice above the whole block. **Bottom of the content** places it directly after the post text, above anything other plugins add below it. To hide the notice on one post, set **Affiliate disclosure** to **Disable** in the **Link Warnings** box. See [Add an affiliate disclosure notice](https://webberzone.com/support/knowledgebase/add-an-affiliate-disclosure/).
+
+## Disclosure Text
+
+The text of the notice. Basic HTML, such as a link to your disclosure policy, is allowed. The notice has the `wzlw-disclosure` class for styling.
+
+**Default:** This post contains affiliate links. We may earn a commission if you buy through them, at no extra cost to you.
+**Setting key:** `affiliate_disclosure_text`
 
 **Inline Indicators**
 

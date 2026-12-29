@@ -157,7 +157,7 @@ class Frontend_Handler {
 		$settings = wzlw_get_settings();
 		$method   = isset( $settings['warning_method'] ) ? $settings['warning_method'] : 'inline_modal';
 
-		if ( ( ! in_array( $method, array( 'modal', 'inline_modal' ), true ) && ! Link_Rules::uses_action( array( 'modal', 'inline_modal' ) ) ) || wzlw_is_disabled_for_current_user() ) {
+		if ( ( ! in_array( $method, array( 'modal', 'inline_modal' ), true ) && ! Link_Rules::uses_action( array( 'modal', 'inline_modal' ) ) && ! Content_Processor::needs_modal() ) || wzlw_is_disabled_for_current_user() ) {
 			return;
 		}
 

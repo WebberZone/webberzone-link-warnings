@@ -44,24 +44,43 @@ To activate across a multisite network:
 wp plugin install webberzone-link-warnings --activate-network
 ```
 
-## First-run wizard
+## Setup wizard
 
-On first activation, an admin notice appears offering a guided setup wizard. It runs through five sequential steps:
+On first activation, a welcome notice offers the setup wizard. You can run it again at any time from **Settings > Link Warnings Setup**. It has three steps:
 
 1. **Welcome**: introduction and the option to skip the wizard.
-2. **General Settings**: warning method and link scope.
-3. **Visual Indicators**: icon, text, both, or screen-reader-only, plus screen reader text.
-4. **Modal Dialog**: title, message, button text, modal frequency, and dismissal scope.
-5. **Redirect Screen**: message and countdown duration.
+2. **General Settings**: warning method, link scope, and post types.
+3. **Warning Presentation**: the options for the warning method you chose. When download extensions are configured, it also shows **Download Warning Scope**. Downloads on your own site receive warnings by default; choose **Download links to external sites only** to leave them alone.
 
-You can dismiss the wizard at any time and configure settings manually.
+## Override warnings for a post
+
+In the post editor, the **Link Warnings** box has three settings:
+
+- **Warnings**: use the site settings, disable warnings, or force the modal.
+- **Treat links as**: use the site settings, external, or affiliate.
+- **Affiliate disclosure**: use the site settings or hide the notice. See [Disclosure Position](https://webberzone.com/support/knowledgebase/webberzone-link-warnings-settings-reference/).
+
+They apply to the post's content on its own page. Archive and blog listings follow the site settings. Anyone who can edit the post can change them. See [Override link warnings for a post or a single link](https://webberzone.com/support/knowledgebase/override-link-warnings-for-a-post-or-link/).
+
+## Override warnings for a single link
+
+In the block editor, place the cursor in a link and open the toolbar's **More** menu:
+
+- **Suppress link warning** turns off the warning, redirect, and icon for that link.
+- **Treat as external link** applies your external link settings to it.
+
+Select the option again to remove it.
+
+## Affiliate disclosure
+
+The plugin can add a disclosure notice to posts that contain affiliate links. It is off by default. See [Add an affiliate disclosure notice](https://webberzone.com/support/knowledgebase/add-an-affiliate-disclosure/).
 
 ## Manual configuration
 
 All settings are available at **Settings > Link Warnings**. The settings page is organized into four tabs:
 
 - **General**: warning method, link scope, enabled post types, external content processing, and the Disable Warnings For list.
-- **Display**: inline indicator options, modal dialog text, download modal text, and redirect screen text.
+- **Display**: affiliate disclosure, inline indicator options, modal dialog text, download modal text, and redirect screen text.
 - **Rules**: link rules that give links matching a URL pattern their own warning method, or exclude them.
 - **Advanced**: automatic link attributes (`rel`/`target`), affiliate link marking, download extensions, download warning scope, excluded domains, and CSS class overrides.
 
@@ -69,7 +88,7 @@ See the [Settings Reference](https://webberzone.com/support/knowledgebase/webber
 
 ## How content processing works
 
-WebberZone Link Warnings does not modify your stored content. It filters rendered output using the `the_content` and `the_excerpt` hooks at priority 999, which means it runs after most other content filters.
+WebberZone Link Warnings does not modify your stored content when it processes links. Only the block editor link options save classes to a post. It filters rendered output using the `the_content` and `the_excerpt` hooks at priority 999, which means it runs after most other content filters.
 
 For each `<a>` tag in the output, the plugin:
 
@@ -109,4 +128,4 @@ The plugin uses WordPress’s native `WP_HTML_Tag_Processor` class for HTML pars
 
 ## What happens on deactivation
 
-Deactivating the plugin deletes the `wzlw_activation_redirect` transient, flushes the rewrite rules cache, and clears the object cache. Your content is unaffected: links return to their original rendered state because the plugin never modifies stored content.
+Deactivating the plugin deletes the `wzlw_activation_redirect` transient, flushes the rewrite rules cache, and clears the object cache. Your content is unaffected: links return to their original rendered state. Classes added with the block editor link options stay in the post.

@@ -13,7 +13,7 @@ toc: true
 
 The redirect screen in [WebberZone Link Warnings](https://webberzone.com/plugins/webberzone-link-warnings/) supports theme template overrides and CSS customization.
 
-Clicking a processed link opens an interstitial page when the warning method is **Redirect screen** or **Inline indicators + Redirect screen**, or when a Link Rule applies a redirect action. This page shows the destination URL and a message. It shows a countdown only when automatic redirection is allowed and **Redirect Countdown** is greater than zero.
+Clicking a processed link opens an interstitial page when the warning method is **Redirect screen** or **Inline indicators + Redirect screen**, or when a Link Rule applies a redirect action. This page shows the destination URL and a message. It shows a countdown only when automatic redirection is allowed and **Redirect Countdown** is greater than zero. A post with **Warnings** set to **Force modal** shows the modal dialog instead.
 
 ## How the redirect screen works
 

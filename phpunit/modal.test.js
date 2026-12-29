@@ -326,6 +326,13 @@ for (const filename of ['modal.js', 'modal.min.js']) {
 		assert.equal(page.link.markup, '<span class="screen-reader-text">Opens in a new window</span>');
 		assert.equal(page.link.getAttribute('data-wzlw-url'), null);
 		assert.equal(page.click(), false);
+		const rules = [{ id: 'r', pattern: 'out.test', hostOnly: true, action: 'modal', message: '' }];
+		const attributes = { href: 'https://out.test/', target: '_blank', class: 'wzlw-skip-warning' };
+		const options = { linkRules: rules, screenReaderText: 'Opens in a new window', linkAttributesExternal: ['ugc'] };
+		const skipped = boot(script, { ...attributes, 'data-wzlw-external': 'true' }, options);
+		assert.equal(skipped.link.markup, '<span class="screen-reader-text">Opens in a new window</span>');
+		assert.equal(skipped.click(), false);
+		assert.equal(boot(script, { ...attributes, rel: 'ugc' }, options).click(), true);
 	});
 	test(`${filename}: target=_BLANK is matched case-insensitively`, () => {
 		const page = boot(script, { href: 'https://out.test/', target: '_BLANK', 'aria-label': 'Docs' }, { screenReaderText: 'Opens in a new window' });
@@ -520,6 +527,19 @@ for (const filename of ['modal.js', 'modal.min.js']) {
 			assert.equal(page.link.markup, forged + cachedIcon);
 		});
 	}
+	test(`${filename}: a post override from PHP disables warnings, even for a rule`, () => {
+		const rules = [{ id: 'r', pattern: 'outside.test', hostOnly: true, action: 'modal', message: '' }];
+		const page = boot(script, { href: 'https://outside.test/', 'data-wzlw-disabled': 'tok', 'data-wzlw-external': 'true' }, { linkRules: rules, excludedToken: 'tok' });
+		assert.equal(page.link.classList.contains('wzlw-processed'), false);
+		assert.equal(page.click(), false);
+	});
+	test(`${filename}: a post override from PHP forces the modal and keeps the rule message`, () => {
+		const rules = [{ id: 'r', pattern: 'outside.test', hostOnly: true, action: 'redirect', message: 'Rule message' }];
+		const page = boot(script, { href: 'https://outside.test/', class: 'wzlw-processed', 'data-wzlw-token': 'tok', 'data-wzlw-force-modal': 'tok', 'data-wzlw-external': 'true' }, { linkRules: rules, excludedToken: 'tok' });
+		assert.equal(page.click(), true);
+		assert.equal(page.modal.hasAttribute('hidden'), false);
+		assert.equal(page.message.textContent, 'Rule message');
+	});
 	test(`${filename}: destination is revalidated when Continue is clicked`, () => {
 		const page = boot(script, { href: 'https://outside.test/' });
 		page.click();

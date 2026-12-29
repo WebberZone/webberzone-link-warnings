@@ -59,6 +59,11 @@ function wzlw_delete_data() { // phpcs:ignore WordPress.NamingConventions.Prefix
 	delete_option( 'wzlw_wizard_completed_date' );
 	delete_option( 'wzlw_wizard_current_step' );
 
+	// Delete per-post overrides.
+	delete_post_meta_by_key( '_wzlw_warnings' );
+	delete_post_meta_by_key( '_wzlw_link_type' );
+	delete_post_meta_by_key( '_wzlw_disclosure' );
+
 	// Delete transients.
 	delete_transient( 'wzlw_activation_redirect' );
 	delete_transient( 'wzlw_show_wizard_activation_redirect' );

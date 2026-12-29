@@ -84,7 +84,7 @@
 				return;
 			}
 
-			if (isServerProcessed(link)) {
+			if (isServerProcessed(link) || hasServerToken(link, 'data-wzlw-disabled')) {
 				return;
 			}
 
@@ -99,7 +99,14 @@
 			const isForced = !!(isAffiliate || inForceExtWrapper || hasForceExtClass);
 			const checkHref = normalizeRuleHref(href);
 			const rule = matchRule(checkHref);
-			const warningsDisabled = !!settings.warningsDisabled;
+			// Read before the configured rel attributes can add "ugc".
+			const isSuppressed = hasSkipClass(link);
+			if (isSuppressed) {
+				['url', 'external', 'blank', 'download', 'redirect-url'].forEach(function (name) {
+					link.removeAttribute('data-wzlw-' + name);
+				});
+			}
+			const warningsDisabled = !!settings.warningsDisabled || isSuppressed;
 			const ruleMethod = rule && 'exclude' !== rule.action ? rule.action : '';
 			let isExcluded = !isForced && !ruleMethod && (!!rule || isExcludedHref(checkHref));
 			// PHP's exclusion stands unless a force class or a rule overrides it. A marker
@@ -249,6 +256,17 @@
 	function toSignableUrl(href) {
 		const url = parseHttpUrl(href);
 		return url ? url.href : href;
+	}
+
+	/**
+	 * Return true if a link asks for no warning, mirroring PHP's Content_Processor::SKIP_CLASS.
+	 * The class is ignored on user-generated links.
+	 *
+	 * @param {HTMLElement} link
+	 * @return {boolean}
+	 */
+	function hasSkipClass(link) {
+		return link.classList.contains('wzlw-skip-warning') && !(link.getAttribute('rel') || '').toLowerCase().split(/\s+/).includes('ugc');
 	}
 
 	/**
@@ -942,7 +960,8 @@
 			return;
 		}
 		const link = e.target.closest('a[data-wzlw-external], a[data-wzlw-blank], a[data-wzlw-download], a[data-wzlw-rule]');
-		if (!link) {
+		// On a link PHP processed, only PHP's marker suppresses the warning.
+		if (!link || hasServerToken(link, 'data-wzlw-disabled') || (!isServerProcessed(link) && hasSkipClass(link))) {
 			return;
 		}
 		const destination = parseHttpUrl(link.getAttribute('href'));
@@ -957,7 +976,11 @@
 		if (!rule && !['data-wzlw-external', 'data-wzlw-blank', 'data-wzlw-download'].some(function (name) { return link.hasAttribute(name); })) {
 			return;
 		}
-		const linkMethod = rule ? rule.action : method;
+		let linkMethod = rule ? rule.action : method;
+		// A post override, which only PHP knows about, beats the rule and the global method.
+		if (hasServerToken(link, 'data-wzlw-force-modal')) {
+			linkMethod = 'modal';
+		}
 
 		if ('redirect' === linkMethod || 'inline_redirect' === linkMethod) {
 			// Fail closed: a redirect link never opens without a warning.

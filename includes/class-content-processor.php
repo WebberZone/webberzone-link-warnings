@@ -265,11 +265,14 @@ class Content_Processor {
 			// Determine if link should be processed.
 			$is_affiliate = 'affiliate' === $link_type || $affiliate_depth > 0 || $this->link_has_affiliate_class( $processor );
 			$is_forced    = 'external' === $link_type || $is_affiliate || $force_external_depth > 0 || $this->link_has_force_external_class( $processor );
-			$rule         = Link_Rules::match( $check_href, $this->site_host, $rules );
-			$rule_method  = ( $rule && 'exclude' !== $rule['action'] ) ? $rule['action'] : '';
-			$is_excluded  = ! $is_forced && '' === $rule_method && ( null !== $rule || $this->is_excluded_domain( $check_href ) );
-			$is_external  = $is_forced || ( ! $is_excluded && $this->is_external_link( $check_href ) );
-			$is_download  = ! $is_excluded && ( $is_external || 'external' !== ( $this->settings['download_scope'] ?? 'all' ) ) && $this->is_download_link( $check_href );
+			if ( $is_affiliate && 'none' !== ( $this->settings['affiliate_disclosure_position'] ?? 'none' ) ) {
+				$processor->set_attribute( 'data-wzlw-affiliate', $token );
+			}
+			$rule        = Link_Rules::match( $check_href, $this->site_host, $rules );
+			$rule_method = ( $rule && 'exclude' !== $rule['action'] ) ? $rule['action'] : '';
+			$is_excluded = ! $is_forced && '' === $rule_method && ( null !== $rule || $this->is_excluded_domain( $check_href ) );
+			$is_external = $is_forced || ( ! $is_excluded && $this->is_external_link( $check_href ) );
+			$is_download = ! $is_excluded && ( $is_external || 'external' !== ( $this->settings['download_scope'] ?? 'all' ) ) && $this->is_download_link( $check_href );
 
 			// Users with warnings disabled keep the link classification but get no rule method.
 			if ( $warnings_disabled || $link_disabled ) {

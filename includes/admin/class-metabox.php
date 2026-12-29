@@ -95,6 +95,8 @@ class Metabox {
 			$post_meta[ $key ] = in_array( $value, $allowed, true ) ? $value : '';
 		}
 
+		$post_meta['disclosure'] = 'disable' === ( $posted['disclosure'] ?? '' ) ? 'disable' : '';
+
 		return $post_meta;
 	}
 
@@ -128,6 +130,17 @@ class Metabox {
 					''          => __( 'Default', 'webberzone-link-warnings' ),
 					'external'  => __( 'External', 'webberzone-link-warnings' ),
 					'affiliate' => __( 'Affiliate', 'webberzone-link-warnings' ),
+				),
+			),
+			array(
+				'id'      => 'disclosure',
+				'name'    => esc_html__( 'Affiliate disclosure', 'webberzone-link-warnings' ),
+				'desc'    => esc_html__( 'Show the disclosure notice set in the plugin settings.', 'webberzone-link-warnings' ),
+				'type'    => 'select',
+				'default' => '',
+				'options' => array(
+					''        => __( 'Default', 'webberzone-link-warnings' ),
+					'disable' => __( 'Disable', 'webberzone-link-warnings' ),
 				),
 			),
 		);

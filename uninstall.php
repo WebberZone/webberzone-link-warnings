@@ -62,6 +62,7 @@ function wzlw_delete_data() { // phpcs:ignore WordPress.NamingConventions.Prefix
 	// Delete per-post overrides.
 	delete_post_meta_by_key( '_wzlw_warnings' );
 	delete_post_meta_by_key( '_wzlw_link_type' );
+	delete_post_meta_by_key( '_wzlw_disclosure' );
 
 	// Delete transients.
 	delete_transient( 'wzlw_activation_redirect' );

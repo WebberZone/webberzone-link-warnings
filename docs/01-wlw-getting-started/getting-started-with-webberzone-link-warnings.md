@@ -54,10 +54,11 @@ On first activation, a welcome notice offers the setup wizard. You can run it ag
 
 ## Override warnings for a post
 
-In the post editor, the **Link Warnings** box has two settings:
+In the post editor, the **Link Warnings** box has three settings:
 
 - **Warnings**: use the site settings, disable warnings, or force the modal.
 - **Treat links as**: use the site settings, external, or affiliate.
+- **Affiliate disclosure**: use the site settings or hide the notice. See [Disclosure Position](https://webberzone.com/support/knowledgebase/webberzone-link-warnings-settings-reference/).
 
 They apply to the post's content on its own page. Archive and blog listings follow the site settings. Anyone who can edit the post can change them.
 

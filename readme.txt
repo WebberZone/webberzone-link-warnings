@@ -5,7 +5,7 @@ Donate link: https://ajaydsouza.com/donate/
 Requires at least: 6.6
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.7.3
+Stable tag: 1.8.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -35,6 +35,8 @@ WebberZone Link Warnings uses a two-layer approach to process links across your 
 * __Force External__: Add a class to any link or wrapper element to force it to be treated as external — useful for tracking URLs or redirects that use internal paths
 * __Automatic Link Attributes__: Add `nofollow`, `sponsored`, `ugc`, `noopener`, `noreferrer` and `target="_blank"` to external links, affiliate links, or both — no post edits needed
 * __Affiliate Link Marking__: Flag a link or container with a class and give affiliate links their own attributes
+* __Affiliate Disclosure__: Optionally add a disclosure notice to posts that have affiliate links
+* __Per-Post and Per-Link Overrides__: Change or suppress warnings from the post editor
 * __Domain Exclusions__: Allow trusted domains to treat them as internal links
 * __Link Rules__: Give links that match a URL pattern, such as `www.amazon.com/dp/*` or `/go/*`, their own warning method and message, or exclude them
 * __Hide Warnings While You Edit__: Turn warnings off for logged-in users or selected roles
@@ -269,6 +271,7 @@ Please report security bugs found in the source code of the WebberZone Link Warn
 
 **Added**
 
+* Affiliate disclosure notice at the top, bottom, or before the first affiliate link.
 * Post meta box to disable warnings, force the modal, or treat links as external or affiliate.
 * Block editor link options: Suppress link warning and Treat as external link.
 
@@ -277,10 +280,9 @@ Please report security bugs found in the source code of the WebberZone Link Warn
 * The setup wizard shows options for the selected warning method, including download scope.
 * The setup wizard is always available at Settings > Link Warnings Setup.
 
-= 1.7.4 =
-
 **Fixed**
 
+* Pressing Enter in the setup wizard went back a step instead of forward.
 * Use the browser prompt when a redirect link cannot be signed and the dialog script is unavailable.
 
 = 1.7.3 =
@@ -346,5 +348,5 @@ For the changelog of earlier versions, please refer to the [releases page on Git
 
 == Upgrade Notice ==
 
-= 1.7.2 =
-A redirect link wrapped inside another redirect link now waits for the visitor to confirm instead of redirecting straight away. No action needed.
+= 1.8.0 =
+Adds per-post and per-link warning overrides and an optional affiliate disclosure notice. The disclosure is off until you enable it.

@@ -113,8 +113,9 @@ class Main {
 	 */
 	public function init() {
 		$this->content_processor = new Content_Processor();
-		$this->frontend_handler  = new Frontend_Handler();
-		$this->redirect_handler  = new Redirect_Handler();
+		new Affiliate_Disclosure();
+		$this->frontend_handler = new Frontend_Handler();
+		$this->redirect_handler = new Redirect_Handler();
 	}
 
 	/**

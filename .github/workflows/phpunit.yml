@@ -58,7 +58,6 @@ jobs:
           extensions: gd, exif, intl, mbstring, mysqli, xml, zip
           tools: composer
           coverage: none
-          cache: composer
 
       - name: Install Composer dependencies
         run: composer install --no-interaction --prefer-dist --no-progress
@@ -128,7 +127,6 @@ jobs:
           extensions: gd, exif, intl, mbstring, mysqli, xml, zip
           tools: composer
           coverage: none
-          cache: composer
 
       - name: Install Composer dependencies
         run: composer install --no-interaction --prefer-dist --no-progress

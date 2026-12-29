@@ -168,6 +168,9 @@ class Content_Processor {
 		$force_external_depth = 0;
 		$affiliate_depth      = 0;
 
+		// Only content nested inside other post content can be claimed by an outer post's overrides.
+		$is_nested = count( array_intersect( (array) $GLOBALS['wp_current_filter'], array( 'the_content', 'the_excerpt' ) ) ) > 1;
+
 		while ( $processor->next_tag( array( 'tag_closers' => 'visit' ) ) ) {
 			if ( $skip_depth > 0 ) {
 				$skip_depth += $this->get_skip_depth_delta( $processor );
@@ -245,8 +248,10 @@ class Content_Processor {
 			if ( $token !== $processor->get_attribute( 'data-wzlw-default' ) ) {
 				$processor->remove_attribute( 'data-wzlw-default' );
 			}
-			if ( ! $external_content ) {
-				$processor->set_attribute( array_filter( $overrides ) ? 'data-wzlw-override' : 'data-wzlw-default', $token );
+			if ( ! $external_content && array_filter( $overrides ) ) {
+				$processor->set_attribute( 'data-wzlw-override', $token );
+			} elseif ( ! $external_content && $is_nested ) {
+				$processor->set_attribute( 'data-wzlw-default', $token );
 			}
 
 			$check_href    = Link_Rules::normalize_href( $href );

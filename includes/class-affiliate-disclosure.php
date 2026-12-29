@@ -28,7 +28,23 @@ class Affiliate_Disclosure {
 	 * @since 1.8.0
 	 */
 	public function __construct() {
+		Hook_Registry::add_filter( 'the_content', array( $this, 'add_slot' ), 9 );
 		Hook_Registry::add_filter( 'the_content', array( $this, 'add_disclosure' ), 1000 );
+	}
+
+	/**
+	 * Mark where the post text ends, before other plugins add their output below it.
+	 *
+	 * @since 1.8.0
+	 * @param string $content Post content.
+	 * @return string Content with the placeholder for a bottom disclosure.
+	 */
+	public function add_slot( $content ) {
+		if ( 'bottom' !== wzlw_get_option( 'affiliate_disclosure_position', 'none' ) || ! $this->is_post_body() ) {
+			return $content;
+		}
+
+		return $content . self::get_slot();
 	}
 
 	/**
@@ -39,6 +55,13 @@ class Affiliate_Disclosure {
 	 * @return string Content with the disclosure.
 	 */
 	public function add_disclosure( $content ) {
+		$slot   = self::get_slot();
+		$offset = strpos( $content, $slot );
+
+		if ( false !== $offset ) {
+			$content = str_replace( $slot, '', $content );
+		}
+
 		$position = wzlw_get_option( 'affiliate_disclosure_position', 'none' );
 		$text     = trim( (string) wzlw_get_option( 'affiliate_disclosure_text', __( 'This post contains affiliate links. We may earn a commission if you buy through them, at no extra cost to you.', 'webberzone-link-warnings' ) ), " \f\n\r\t\v\0" );
 
@@ -55,12 +78,23 @@ class Affiliate_Disclosure {
 		$disclosure = '<div class="wzlw-disclosure">' . wpautop( wp_kses_post( $text ) ) . '</div>';
 
 		if ( 'bottom' === $position ) {
-			return $content . $disclosure;
+			// Append if another filter rebuilt the content and dropped the placeholder.
+			$offset = false === $offset ? strlen( $content ) : $offset;
+		} else {
+			$offset = 'before_link' === $position ? self::get_block_start( $content, $marker ) : 0;
 		}
 
-		$offset = 'before_link' === $position ? self::get_block_start( $content, $marker ) : 0;
-
 		return substr_replace( $content, $disclosure, $offset, 0 );
+	}
+
+	/**
+	 * Get the placeholder for a bottom disclosure.
+	 *
+	 * @since 1.8.0
+	 * @return string Empty element that authors cannot reproduce.
+	 */
+	private static function get_slot() {
+		return '<div data-wzlw-slot="' . Content_Processor::get_exclusion_token() . '"></div>';
 	}
 
 	/**

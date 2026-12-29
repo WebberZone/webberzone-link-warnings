@@ -113,7 +113,7 @@ Adds an affiliate disclosure notice to post content that has at least one affili
 | `none` | Do not show |
 | `top` | Top of the content |
 | `before_link` | Before the first affiliate link |
-| `bottom` | Bottom of the content |
+| `bottom` | Directly after the post text, above anything other plugins add below it |
 
 **Default:** `none`
 **Setting key:** `affiliate_disclosure_position`

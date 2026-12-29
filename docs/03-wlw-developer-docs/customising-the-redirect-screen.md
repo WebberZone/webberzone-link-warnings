@@ -125,7 +125,7 @@ get_header();
     <h1>Leaving this site</h1>
     <p><?php echo esc_html( $message ); ?></p>
     <p>Destination: <strong><?php echo esc_html( $domain ); ?></strong></p>
-    <p><a href="<?php echo esc_url( $destination ); ?>" rel="noopener noreferrer">Continue to site</a></p>
+    <p><a href="<?php echo esc_url( $destination ); ?>" class="wzlw-redirect-continue" rel="noopener noreferrer">Continue to site</a></p>
     <p><a href="<?php echo esc_url( wp_get_referer() ? wp_get_referer() : home_url() ); ?>">Go back</a></p>
 
     <?php if ( $countdown > 0 ) : ?>

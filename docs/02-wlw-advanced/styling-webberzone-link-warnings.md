@@ -36,8 +36,10 @@ When an inline warning method is active (`inline`, `inline_modal`, or `inline_re
 The icon is rendered via a CSS `::before` pseudo-element using a CSS variable. The HTML is an empty span:
 
 ```html
-<span class="wzlw-icon" aria-hidden="true"></span>
+<span class="wzlw-icon" role="img" aria-label="External link"></span>
 ```
+
+On links that open in a new tab, the icon has `aria-hidden="true"` instead, because the screen reader text already announces them.
 
 The displayed character is controlled by the `--wzlw-icon-content` CSS variable, which the plugin sets as an inline style based on the Icon Style setting.
 
@@ -46,7 +48,7 @@ The displayed character is controlled by the `--wzlw-icon-content` CSS variable,
 Configured download links receive the `wzlw-download` class. When the visual indicator includes an icon, the plugin adds the `wzlw-download-icon` class alongside `wzlw-icon`:
 
 ```html
-<span class="wzlw-icon wzlw-download-icon" aria-hidden="true"></span>
+<span class="wzlw-icon wzlw-download-icon" role="img" aria-label="Download"></span>
 ```
 
 The download icon uses the `--wzlw-download-icon-content` CSS variable. The default value is `⇩`. Override the variable in your theme stylesheet if you want a different character:
@@ -130,7 +132,7 @@ Defined in `includes/assets/css/redirect.css`:
 :root {
     --wzlw-color-text: #3a3a3a;
     --wzlw-color-text-muted: #666;
-    --wzlw-color-text-subtle: #757575;
+    --wzlw-color-text-subtle: #666;
     --wzlw-color-surface: #fff;
     --wzlw-color-page-bg: #fafbfc;
     --wzlw-color-surface-muted: #f9fafb;

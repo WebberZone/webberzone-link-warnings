@@ -67,9 +67,7 @@ class Deactivator {
 		// Clear any cached data.
 		wp_cache_flush();
 
-		// Flush the rewrite rules.
-		global $wp_rewrite;
-		$wp_rewrite->init();
-		flush_rewrite_rules();
+		// Rules rebuild on the next request, without the redirect endpoint.
+		delete_option( 'rewrite_rules' );
 	}
 }

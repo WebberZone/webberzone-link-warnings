@@ -1,5 +1,64 @@
 == Changelog ==
 
+= 1.7.3 =
+
+Release date: 17 December 2026
+
+**Changed**
+
+* Link warning confirmations now use accessible dialogs.
+
+**Fixed**
+
+* A redirect link whose signing failed did nothing when the dialog script was unavailable. It now asks with the browser prompt instead.
+
+= 1.7.2 =
+
+Release date: 26 November 2026
+
+**Fixed**
+
+* A redirect link wrapped inside another redirect link redirected straight away. It now waits for the visitor to confirm.
+
+= 1.7.1 =
+
+Release date: 21 November 2026
+
+**Added**
+
+* Save Changes button in the settings navigation.
+
+**Fixed**
+
+* Backslashes were stripped from settings values when they were saved from the settings page or setup wizard.
+* A single-value setting that received an array, for example from a modified form submission, could trigger a PHP error on save.
+
+= 1.7.0 =
+
+Release date: 1 November 2026
+Release post: https://webberzone.com/announcements/link-warnings-v1-7/
+
+**Added**
+
+* Rules tab for assigning warning methods, custom messages, or exclusions by URL pattern, including internal paths such as `/go/*`. The first matching rule wins.
+* Separate modal dismissals for each rule, so dismissing one warning does not hide another rule's message.
+* Download Warning Scope setting to skip download warnings for files hosted on your own site.
+* Disable Warnings For setting to hide warnings from logged-in users or selected roles while preserving link attributes and new-tab screen reader text.
+* `wzlw_link_rules` and `wzlw_is_disabled_for_current_user` filters, and the `wzlw_is_disabled_for_current_user()` function.
+
+**Security**
+
+* Restricted automatic external redirects to visitors arriving from the site, required confirmation for legacy links and untrusted destinations, and disabled redirect-screen caching.
+* Prevented author-supplied exclusion and processing markers and URLs containing backslashes or control characters from bypassing warnings.
+* Kept a confirmation prompt when redirect URL signing failed instead of following the link without a warning.
+
+**Fixed**
+
+* Links that opened in the same tab were announced to screen readers as opening in a new window.
+* Mixed-case `target="_blank"` values were not consistently recognized when applying warnings, link attributes, and navigation behavior.
+* Previously signed redirect links stopped working after switching away from a redirect warning method.
+* The Inline Indicator Scope description incorrectly said modal and redirect warnings applied only to external links.
+
 = 1.6.3 =
 
 Release date: 14 October 2026

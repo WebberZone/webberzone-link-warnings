@@ -60,7 +60,7 @@ In the post editor, the **Link Warnings** box has three settings:
 - **Treat links as**: use the site settings, external, or affiliate.
 - **Affiliate disclosure**: use the site settings or hide the notice. See [Disclosure Position](https://webberzone.com/support/knowledgebase/webberzone-link-warnings-settings-reference/).
 
-They apply to the post's content on its own page. Archive and blog listings follow the site settings. Anyone who can edit the post can change them.
+They apply to the post's content on its own page. Archive and blog listings follow the site settings. Anyone who can edit the post can change them. See [Override link warnings for a post or a single link](https://webberzone.com/support/knowledgebase/override-link-warnings-for-a-post-or-link/).
 
 ## Override warnings for a single link
 
@@ -71,12 +71,16 @@ In the block editor, place the cursor in a link and open the toolbar's **More** 
 
 Select the option again to remove it.
 
+## Affiliate disclosure
+
+The plugin can add a disclosure notice to posts that contain affiliate links. It is off by default. See [Add an affiliate disclosure notice](https://webberzone.com/support/knowledgebase/add-an-affiliate-disclosure/).
+
 ## Manual configuration
 
 All settings are available at **Settings > Link Warnings**. The settings page is organized into four tabs:
 
 - **General**: warning method, link scope, enabled post types, external content processing, and the Disable Warnings For list.
-- **Display**: inline indicator options, modal dialog text, download modal text, and redirect screen text.
+- **Display**: affiliate disclosure, inline indicator options, modal dialog text, download modal text, and redirect screen text.
 - **Rules**: link rules that give links matching a URL pattern their own warning method, or exclude them.
 - **Advanced**: automatic link attributes (`rel`/`target`), affiliate link marking, download extensions, download warning scope, excluded domains, and CSS class overrides.
 

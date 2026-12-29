@@ -79,6 +79,18 @@ Add the `wzlw-no-icon` class to any link to suppress its icon:
 <a href="https://example.com" class="wzlw-no-icon">Example</a>
 ```
 
+## Affiliate disclosure notice
+
+The [affiliate disclosure](https://webberzone.com/support/knowledgebase/add-an-affiliate-disclosure/) is wrapped in a `div` with the `wzlw-disclosure` class. The plugin does not style it. For example:
+
+```css
+.wzlw-disclosure {
+    font-size: 0.875em;
+    border-left: 4px solid #c3c4c7;
+    padding-left: 1em;
+}
+```
+
 ## CSS custom properties
 
 The plugin defines all visual tokens as CSS custom properties on `:root`. Override them in your theme to change colors and spacing globally.

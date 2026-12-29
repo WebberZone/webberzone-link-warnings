@@ -328,7 +328,7 @@ add_filter( 'wzlw_icon_map', function ( array $map ): array {
 
 ### `wzlw_activate`
 
-Runs after the per-site activation routine flushes rewrite rules and sets its activation transient.
+Runs after the per-site activation routine clears the stored rewrite rules and sets its activation transient. WordPress rebuilds the rules on the next request.
 
 ```php
 add_action( 'wzlw_activate', function () {
@@ -340,7 +340,7 @@ add_action( 'wzlw_activate', function () {
 
 ### `wzlw_deactivate`
 
-Runs after deactivation tasks, including transient cleanup and rewrite-rule flushing.
+Runs after deactivation tasks, including transient cleanup and clearing the stored rewrite rules.
 
 ```php
 add_action( 'wzlw_deactivate', function () {

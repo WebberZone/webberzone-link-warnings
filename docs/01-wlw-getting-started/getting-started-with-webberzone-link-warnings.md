@@ -128,4 +128,4 @@ The plugin uses WordPress’s native `WP_HTML_Tag_Processor` class for HTML pars
 
 ## What happens on deactivation
 
-Deactivating the plugin deletes the `wzlw_activation_redirect` transient, flushes the rewrite rules cache, and clears the object cache. Your content is unaffected: links return to their original rendered state. Classes added with the block editor link options stay in the post.
+Deactivating the plugin deletes the `wzlw_activation_redirect` transient, clears the stored rewrite rules and the object cache. WordPress rebuilds the rules on the next request. Your content is unaffected: links return to their original rendered state. Classes added with the block editor link options stay in the post.

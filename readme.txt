@@ -285,6 +285,7 @@ Release date: 30 December 2026
 **Fixed**
 
 * The redirect screen could return a 404 error after activating the plugin.
+* Network deactivation could save the wrong rewrite rules on subsites.
 * Pressing Enter in the setup wizard went back a step instead of forward.
 * Links to a specific settings tab opened the first tab instead.
 * Some settings screen text could not be translated.
@@ -296,4 +297,4 @@ For the changelog of earlier versions, please refer to the [releases page on Git
 == Upgrade Notice ==
 
 = 1.8.0 =
-Adds per-post and per-link warning overrides and an optional affiliate disclosure notice. The disclosure is off until you enable it.
+Adds per-post and per-link warning overrides and an optional affiliate disclosure notice, off by default. Fixes a 404 on the redirect screen after activation; if you still see it, save the plugin settings once.

@@ -306,7 +306,7 @@ No. The plugin only alters rendered output. Your stored content remains unchange
 
 ### What happens if I deactivate the plugin?
 
-Your links return to their original state. The plugin doesn't modify your content in the database — it only changes how links are displayed.
+Your links return to their original state. The plugin changes how links are displayed, not your stored content. Classes you added to links with the editor options stay in the post.
 
 ### Where do I report security bugs found in this plugin?
 

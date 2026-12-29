@@ -183,26 +183,38 @@ class Settings {
 	 */
 	public function get_translation_strings() {
 		$strings = array(
-			'page_title'           => esc_html__( 'WebberZone Link Warnings Settings', 'webberzone-link-warnings' ),
-			'menu_title'           => esc_html__( 'Settings', 'webberzone-link-warnings' ),
-			'page_header'          => esc_html__( 'WebberZone Link Warnings Settings', 'webberzone-link-warnings' ),
-			'reset_message'        => esc_html__( 'Settings have been reset to their default values. Reload this page to view the updated settings.', 'webberzone-link-warnings' ),
-			'success_message'      => esc_html__( 'Settings updated.', 'webberzone-link-warnings' ),
-			'save_changes'         => esc_html__( 'Save Changes', 'webberzone-link-warnings' ),
-			'reset_settings'       => esc_html__( 'Reset all settings', 'webberzone-link-warnings' ),
-			'reset_button_confirm' => esc_html__( 'Do you really want to reset all these settings to their default values?', 'webberzone-link-warnings' ),
-			'reset_button_title'   => __( 'Reset settings?', 'webberzone-link-warnings' ),
-			'reset_confirm_label'  => __( 'Reset all settings', 'webberzone-link-warnings' ),
-			'cancel_label'         => __( 'Cancel' ),
-			'modified_field'       => esc_html__( 'Modified from default setting', 'webberzone-link-warnings' ),
-			'modified_legend'      => esc_html__( 'Setting modified from its default value', 'webberzone-link-warnings' ),
-			'default_label'        => esc_html__( 'Default', 'webberzone-link-warnings' ),
-			'default_none'         => esc_html__( 'None', 'webberzone-link-warnings' ),
-			'button_label'         => esc_html__( 'Choose File', 'webberzone-link-warnings' ),
-			'previous_saved'       => esc_html__( 'Previously saved', 'webberzone-link-warnings' ),
-			'repeater_move_up'     => esc_html__( 'Move item up', 'webberzone-link-warnings' ),
-			'repeater_move_down'   => esc_html__( 'Move item down', 'webberzone-link-warnings' ),
-			'repeater_remove_item' => esc_html__( 'Remove item', 'webberzone-link-warnings' ),
+			'page_title'            => esc_html__( 'WebberZone Link Warnings Settings', 'webberzone-link-warnings' ),
+			'menu_title'            => esc_html__( 'Settings', 'webberzone-link-warnings' ),
+			'page_header'           => esc_html__( 'WebberZone Link Warnings Settings', 'webberzone-link-warnings' ),
+			'reset_message'         => esc_html__( 'Settings have been reset to their default values. Reload this page to view the updated settings.', 'webberzone-link-warnings' ),
+			'success_message'       => esc_html__( 'Settings updated.', 'webberzone-link-warnings' ),
+			'save_changes'          => esc_html__( 'Save Changes', 'webberzone-link-warnings' ),
+			'reset_settings'        => esc_html__( 'Reset all settings', 'webberzone-link-warnings' ),
+			'reset_button_confirm'  => esc_html__( 'Do you really want to reset all these settings to their default values?', 'webberzone-link-warnings' ),
+			'reset_button_title'    => __( 'Reset settings?', 'webberzone-link-warnings' ),
+			'reset_confirm_label'   => __( 'Reset all settings', 'webberzone-link-warnings' ),
+			'cancel_label'          => __( 'Cancel' ),
+			'modified_field'        => esc_html__( 'Modified from default setting', 'webberzone-link-warnings' ),
+			'modified_legend'       => esc_html__( 'Setting modified from its default value', 'webberzone-link-warnings' ),
+			'default_label'         => esc_html__( 'Default', 'webberzone-link-warnings' ),
+			'default_none'          => esc_html__( 'None', 'webberzone-link-warnings' ),
+			'button_label'          => esc_html__( 'Choose File', 'webberzone-link-warnings' ),
+			'previous_saved'        => esc_html__( 'Previously saved', 'webberzone-link-warnings' ),
+			'repeater_move_up'      => esc_html__( 'Move item up', 'webberzone-link-warnings' ),
+			'repeater_move_down'    => esc_html__( 'Move item down', 'webberzone-link-warnings' ),
+			'repeater_remove_item'  => esc_html__( 'Remove item', 'webberzone-link-warnings' ),
+			'repeater_new_item'     => esc_html__( 'New Item', 'webberzone-link-warnings' ),
+			'required_label'        => esc_html__( 'Required', 'webberzone-link-warnings' ),
+			/* translators: %s: Search query. */
+			'tom_select_no_results' => __( 'No results found for "%s"', 'webberzone-link-warnings' ),
+			'search_placeholder'    => esc_attr__( 'Search settings', 'webberzone-link-warnings' ),
+			'search_no_results'     => esc_html__( 'No settings found. Try a different search term.', 'webberzone-link-warnings' ),
+			'search_clear'          => esc_attr__( 'Clear search', 'webberzone-link-warnings' ),
+			/* translators: %d: Number of settings. */
+			'search_results_single' => esc_html__( '%d setting found.', 'webberzone-link-warnings' ),
+			/* translators: %d: Number of settings. */
+			'search_results_plural' => esc_html__( '%d settings found.', 'webberzone-link-warnings' ),
+			'search_matches_label'  => esc_html__( 'matching settings', 'webberzone-link-warnings' ),
 		);
 
 		return apply_filters( self::$prefix . '_translation_strings', $strings ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.DynamicHooknameFound
@@ -235,7 +247,7 @@ class Settings {
 	 * Several display-text fields (`indicator_text`, `screen_reader_text`, `modal_title`,
 	 * `modal_message`, `download_modal_title`, `download_modal_message`,
 	 * `modal_continue_text`, `modal_cancel_text`, `modal_dismiss_text`,
-	 * `redirect_message`) normally default to a translated string that can't be computed
+	 * `redirect_message`, `affiliate_disclosure_text`) normally default to a translated string that can't be computed
 	 * here, so their raw value is '' instead — every consumer already falls back to its own
 	 * translated default, so this is never the value a visitor sees. Values are
 	 * pre-normalised (checkboxes as 1/0) and the array is intentionally unfiltered —
@@ -248,57 +260,59 @@ class Settings {
 	public static function get_defaults() {
 		return array(
 			// General.
-			'warning_method'               => 'inline_modal',
-			'scope'                        => 'external',
-			'enabled_post_types'           => 'post,page',
-			'process_widgets'              => 1,
-			'process_nav_menus'            => 1,
-			'process_comments'             => 1,
-			'process_template_parts'       => 1,
-			'disable_for'                  => '',
+			'warning_method'                => 'inline_modal',
+			'scope'                         => 'external',
+			'enabled_post_types'            => 'post,page',
+			'process_widgets'               => 1,
+			'process_nav_menus'             => 1,
+			'process_comments'              => 1,
+			'process_template_parts'        => 1,
+			'disable_for'                   => '',
 
 			// Display — Inline Indicators.
-			'visual_indicator'             => 'icon',
-			'icon_style'                   => 'arrow_ne',
-			'custom_icon'                  => '',
-			'icon_color'                   => '#595959',
-			'icon_background'              => '',
-			'indicator_text'               => '',
-			'screen_reader_text'           => '',
+			'visual_indicator'              => 'icon',
+			'icon_style'                    => 'arrow_ne',
+			'custom_icon'                   => '',
+			'icon_color'                    => '#595959',
+			'icon_background'               => '',
+			'indicator_text'                => '',
+			'screen_reader_text'            => '',
 
 			// Display — Modal Dialog.
-			'modal_title'                  => '',
-			'modal_message'                => '',
-			'download_modal_title'         => '',
-			'download_modal_message'       => '',
-			'modal_continue_text'          => '',
-			'modal_cancel_text'            => '',
-			'modal_frequency'              => 'always',
-			'modal_frequency_days'         => 30,
-			'modal_frequency_scope'        => 'domain',
-			'modal_dismiss_text'           => '',
+			'modal_title'                   => '',
+			'modal_message'                 => '',
+			'download_modal_title'          => '',
+			'download_modal_message'        => '',
+			'modal_continue_text'           => '',
+			'modal_cancel_text'             => '',
+			'modal_frequency'               => 'always',
+			'modal_frequency_days'          => 30,
+			'modal_frequency_scope'         => 'domain',
+			'modal_dismiss_text'            => '',
 
 			// Display — Redirect Screen.
-			'redirect_message'             => '',
-			'redirect_countdown'           => 5,
+			'redirect_message'              => '',
+			'redirect_countdown'            => 5,
 
 			// Rules.
-			'link_rules'                   => array(),
+			'link_rules'                    => array(),
 
 			// Advanced — Link Attributes.
-			'link_attributes_external'     => array(),
-			'link_attributes_affiliate'    => array(),
-			'affiliate_class'              => 'wzlw-affiliate',
-			'affiliate_wrapper_class'      => 'wzlw-affiliate-wrapper',
+			'link_attributes_external'      => array(),
+			'link_attributes_affiliate'     => array(),
+			'affiliate_class'               => 'wzlw-affiliate',
+			'affiliate_wrapper_class'       => 'wzlw-affiliate-wrapper',
+			'affiliate_disclosure_position' => 'none',
+			'affiliate_disclosure_text'     => '',
 
 			// Advanced — Exclusions and Classes.
-			'download_extensions'          => 'pdf, zip, doc, docx, xls, xlsx, exe, dmg',
-			'download_scope'               => 'all',
-			'excluded_domains'             => '',
-			'no_icon_class'                => 'wzlw-no-icon',
-			'no_icon_wrapper_class'        => 'wzlw-no-icon-wrapper',
-			'force_external_class'         => 'wzlw-force-external',
-			'force_external_wrapper_class' => 'wzlw-force-external-wrapper',
+			'download_extensions'           => 'pdf, zip, doc, docx, xls, xlsx, exe, dmg',
+			'download_scope'                => 'all',
+			'excluded_domains'              => '',
+			'no_icon_class'                 => 'wzlw-no-icon',
+			'no_icon_wrapper_class'         => 'wzlw-no-icon-wrapper',
+			'force_external_class'          => 'wzlw-force-external',
+			'force_external_wrapper_class'  => 'wzlw-force-external-wrapper',
 		);
 	}
 
@@ -463,14 +477,41 @@ class Settings {
 	public static function settings_display() {
 		$defaults = self::get_defaults();
 		$settings = array(
+			// Affiliate Disclosure section.
+			'disclosure_header'             => array(
+				'id'   => 'disclosure_header',
+				'name' => '<h3>' . esc_html__( 'Affiliate Disclosure', 'webberzone-link-warnings' ) . '</h3>',
+				'desc' => '',
+				'type' => 'header',
+			),
+			'affiliate_disclosure_position' => array(
+				'id'      => 'affiliate_disclosure_position',
+				'name'    => esc_html__( 'Disclosure Position', 'webberzone-link-warnings' ),
+				'desc'    => esc_html__( 'Where to show the notice on posts that contain affiliate links.', 'webberzone-link-warnings' ),
+				'type'    => 'radio',
+				'default' => $defaults['affiliate_disclosure_position'],
+				'options' => array(
+					'none'        => esc_html__( 'Do not show', 'webberzone-link-warnings' ),
+					'top'         => esc_html__( 'Top of the content', 'webberzone-link-warnings' ),
+					'before_link' => esc_html__( 'Before the first affiliate link', 'webberzone-link-warnings' ),
+					'bottom'      => esc_html__( 'Bottom of the content', 'webberzone-link-warnings' ),
+				),
+			),
+			'affiliate_disclosure_text'     => array(
+				'id'      => 'affiliate_disclosure_text',
+				'name'    => esc_html__( 'Disclosure Text', 'webberzone-link-warnings' ),
+				'desc'    => esc_html__( 'Text of the notice. Basic HTML such as links is allowed.', 'webberzone-link-warnings' ),
+				'type'    => 'wysiwyg',
+				'default' => __( 'This post contains affiliate links. We may earn a commission if you buy through them, at no extra cost to you.', 'webberzone-link-warnings' ),
+			),
 			// Inline Indicators section.
-			'inline_header'          => array(
+			'inline_header'                 => array(
 				'id'   => 'inline_header',
 				'name' => '<h3>' . esc_html__( 'Inline Indicators', 'webberzone-link-warnings' ) . '</h3>',
 				'desc' => '',
 				'type' => 'header',
 			),
-			'visual_indicator'       => array(
+			'visual_indicator'              => array(
 				'id'      => 'visual_indicator',
 				'name'    => esc_html__( 'Visual Indicator', 'webberzone-link-warnings' ),
 				'desc'    => esc_html__( 'Choose what visual indicator to display.', 'webberzone-link-warnings' ),
@@ -483,7 +524,7 @@ class Settings {
 					'none' => esc_html__( 'None (screen reader only)', 'webberzone-link-warnings' ),
 				),
 			),
-			'icon_style'             => array(
+			'icon_style'                    => array(
 				'id'      => 'icon_style',
 				'name'    => esc_html__( 'Icon Style', 'webberzone-link-warnings' ),
 				'desc'    => esc_html__( 'Choose which icon to display next to external links.', 'webberzone-link-warnings' ),
@@ -491,7 +532,7 @@ class Settings {
 				'default' => $defaults['icon_style'],
 				'options' => \WebberZone\Link_Warnings\Util\Icon_Helper::get_icon_options(),
 			),
-			'custom_icon'            => array(
+			'custom_icon'                   => array(
 				'id'      => 'custom_icon',
 				'name'    => esc_html__( 'Custom Icon', 'webberzone-link-warnings' ),
 				'desc'    => esc_html__( 'Enter your custom icon (only used when "Custom" is selected above). You can use Unicode symbols or emojis.', 'webberzone-link-warnings' ),
@@ -499,28 +540,28 @@ class Settings {
 				'default' => $defaults['custom_icon'],
 				'size'    => 'small',
 			),
-			'icon_color'             => array(
+			'icon_color'                    => array(
 				'id'      => 'icon_color',
 				'name'    => esc_html__( 'Icon Color', 'webberzone-link-warnings' ),
 				'desc'    => esc_html__( 'Choose the color for the icon.', 'webberzone-link-warnings' ),
 				'type'    => 'color',
 				'default' => $defaults['icon_color'],
 			),
-			'icon_background'        => array(
+			'icon_background'               => array(
 				'id'      => 'icon_background',
 				'name'    => esc_html__( 'Icon Background Color', 'webberzone-link-warnings' ),
 				'desc'    => esc_html__( 'Choose the background color for the icon. Leave empty for transparent.', 'webberzone-link-warnings' ),
 				'type'    => 'color',
 				'default' => $defaults['icon_background'],
 			),
-			'indicator_text'         => array(
+			'indicator_text'                => array(
 				'id'      => 'indicator_text',
 				'name'    => esc_html__( 'Indicator Text', 'webberzone-link-warnings' ),
 				'desc'    => esc_html__( 'Text displayed next to links (when text indicator is enabled).', 'webberzone-link-warnings' ),
 				'type'    => 'text',
 				'default' => __( '(opens in new window)', 'webberzone-link-warnings' ),
 			),
-			'screen_reader_text'     => array(
+			'screen_reader_text'            => array(
 				'id'      => 'screen_reader_text',
 				'name'    => esc_html__( 'Screen Reader Text', 'webberzone-link-warnings' ),
 				'desc'    => esc_html__( 'Hidden text for screen readers.', 'webberzone-link-warnings' ),
@@ -529,55 +570,55 @@ class Settings {
 			),
 
 			// Modal Dialog section.
-			'modal_header'           => array(
+			'modal_header'                  => array(
 				'id'   => 'modal_header',
 				'name' => '<h3>' . esc_html__( 'Modal Dialog', 'webberzone-link-warnings' ) . '</h3>',
 				'desc' => '',
 				'type' => 'header',
 			),
-			'modal_title'            => array(
+			'modal_title'                   => array(
 				'id'      => 'modal_title',
 				'name'    => esc_html__( 'Modal Title', 'webberzone-link-warnings' ),
 				'desc'    => esc_html__( 'Title shown in the modal dialog.', 'webberzone-link-warnings' ),
 				'type'    => 'text',
 				'default' => __( 'You are leaving this site', 'webberzone-link-warnings' ),
 			),
-			'modal_message'          => array(
+			'modal_message'                 => array(
 				'id'      => 'modal_message',
 				'name'    => esc_html__( 'Modal Message', 'webberzone-link-warnings' ),
 				'desc'    => esc_html__( 'Message shown in the modal dialog.', 'webberzone-link-warnings' ),
 				'type'    => 'textarea',
 				'default' => __( 'You are about to visit an external website. Continue?', 'webberzone-link-warnings' ),
 			),
-			'download_modal_title'   => array(
+			'download_modal_title'          => array(
 				'id'      => 'download_modal_title',
 				'name'    => esc_html__( 'Download Modal Title', 'webberzone-link-warnings' ),
 				'desc'    => esc_html__( 'Title shown when a visitor follows a link to a configured downloadable file type.', 'webberzone-link-warnings' ),
 				'type'    => 'text',
 				'default' => __( 'You are about to download a file', 'webberzone-link-warnings' ),
 			),
-			'download_modal_message' => array(
+			'download_modal_message'        => array(
 				'id'      => 'download_modal_message',
 				'name'    => esc_html__( 'Download Modal Message', 'webberzone-link-warnings' ),
 				'desc'    => esc_html__( 'Message shown when a visitor follows a link to a configured downloadable file type.', 'webberzone-link-warnings' ),
 				'type'    => 'textarea',
 				'default' => __( 'This link will download a file. Continue?', 'webberzone-link-warnings' ),
 			),
-			'modal_continue_text'    => array(
+			'modal_continue_text'           => array(
 				'id'      => 'modal_continue_text',
 				'name'    => esc_html__( 'Continue Button Text', 'webberzone-link-warnings' ),
 				'desc'    => esc_html__( 'Text for the continue button.', 'webberzone-link-warnings' ),
 				'type'    => 'text',
 				'default' => __( 'Continue', 'webberzone-link-warnings' ),
 			),
-			'modal_cancel_text'      => array(
+			'modal_cancel_text'             => array(
 				'id'      => 'modal_cancel_text',
 				'name'    => esc_html__( 'Cancel Button Text', 'webberzone-link-warnings' ),
 				'desc'    => esc_html__( 'Text for the cancel button.', 'webberzone-link-warnings' ),
 				'type'    => 'text',
 				'default' => __( 'Cancel', 'webberzone-link-warnings' ),
 			),
-			'modal_frequency'        => array(
+			'modal_frequency'               => array(
 				'id'      => 'modal_frequency',
 				'name'    => esc_html__( 'Modal Frequency', 'webberzone-link-warnings' ),
 				'desc'    => esc_html__( 'How often the modal is shown to the same visitor. Choosing anything other than "Always" adds a "Don\'t show again" checkbox to the modal, which is remembered in the visitor\'s browser.', 'webberzone-link-warnings' ),
@@ -589,7 +630,7 @@ class Settings {
 					'days'    => esc_html__( 'Once every N days', 'webberzone-link-warnings' ),
 				),
 			),
-			'modal_frequency_days'   => array(
+			'modal_frequency_days'          => array(
 				'id'      => 'modal_frequency_days',
 				'name'    => esc_html__( 'Remember Dismissal For', 'webberzone-link-warnings' ),
 				'desc'    => esc_html__( 'Number of days a dismissal is remembered. Only used when the frequency is set to "Once every N days".', 'webberzone-link-warnings' ),
@@ -599,7 +640,7 @@ class Settings {
 				'max'     => 365,
 				'step'    => 1,
 			),
-			'modal_frequency_scope'  => array(
+			'modal_frequency_scope'         => array(
 				'id'      => 'modal_frequency_scope',
 				'name'    => esc_html__( 'Dismissal Scope', 'webberzone-link-warnings' ),
 				'desc'    => esc_html__( 'Whether a dismissal applies only to the destination domain the visitor dismissed, or to every external link on the site.', 'webberzone-link-warnings' ),
@@ -610,7 +651,7 @@ class Settings {
 					'global' => esc_html__( 'All external links', 'webberzone-link-warnings' ),
 				),
 			),
-			'modal_dismiss_text'     => array(
+			'modal_dismiss_text'            => array(
 				'id'      => 'modal_dismiss_text',
 				'name'    => esc_html__( 'Don\'t Show Again Label', 'webberzone-link-warnings' ),
 				'desc'    => esc_html__( 'Label for the "Don\'t show again" checkbox in the modal.', 'webberzone-link-warnings' ),
@@ -619,20 +660,20 @@ class Settings {
 			),
 
 			// Redirect Screen section.
-			'redirect_header'        => array(
+			'redirect_header'               => array(
 				'id'   => 'redirect_header',
 				'name' => '<h3>' . esc_html__( 'Redirect Screen', 'webberzone-link-warnings' ) . '</h3>',
 				'desc' => '',
 				'type' => 'header',
 			),
-			'redirect_message'       => array(
+			'redirect_message'              => array(
 				'id'      => 'redirect_message',
 				'name'    => esc_html__( 'Redirect Message', 'webberzone-link-warnings' ),
 				'desc'    => esc_html__( 'Message shown on the redirect page.', 'webberzone-link-warnings' ),
 				'type'    => 'textarea',
 				'default' => __( 'You are being redirected to an external site.', 'webberzone-link-warnings' ),
 			),
-			'redirect_countdown'     => array(
+			'redirect_countdown'            => array(
 				'id'      => 'redirect_countdown',
 				'name'    => esc_html__( 'Redirect Countdown', 'webberzone-link-warnings' ),
 				'desc'    => esc_html__( 'Number of seconds before the automatic redirect takes place. Set to 0 to disable the timed redirect and require the user to click the Continue button on the redirect screen.', 'webberzone-link-warnings' ),

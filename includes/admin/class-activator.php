@@ -116,6 +116,10 @@ class Activator {
 		// Set a transient to trigger potential future wizard redirect (30-second expiry).
 		set_transient( 'wzlw_activation_redirect', true, 30 );
 
+		if ( false === get_option( 'wzlw_settings' ) && ! get_option( 'wzlw_wizard_completed' ) ) {
+			add_option( 'wzlw_show_wizard', true );
+		}
+
 		/**
 		 * Fires after plugin activation.
 		 *

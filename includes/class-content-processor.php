@@ -26,6 +26,33 @@ use WebberZone\Link_Warnings\Util\Icon_Helper;
 class Content_Processor {
 
 	/**
+	 * Allowed values of each per-post override, stored as _wzlw_{key} post meta.
+	 *
+	 * @since 1.8.0
+	 * @var array<string, string[]>
+	 */
+	const POST_OVERRIDES = array(
+		'warnings'  => array( 'disable', 'force_modal' ),
+		'link_type' => array( 'external', 'affiliate' ),
+	);
+
+	/**
+	 * Class that suppresses every warning on the link it is added to, on trusted content only.
+	 *
+	 * @since 1.8.0
+	 * @var string
+	 */
+	const SKIP_CLASS = 'wzlw-skip-warning';
+
+	/**
+	 * Whether a link processed in this request forces the modal.
+	 *
+	 * @since 1.8.0
+	 * @var bool
+	 */
+	private static $needs_modal = false;
+
+	/**
 	 * Plugin settings.
 	 *
 	 * @since 1.0.0
@@ -65,6 +92,8 @@ class Content_Processor {
 	public function __construct() {
 		$this->site_host = Link_Rules::site_host();
 
+		Hook_Registry::add_filter( 'the_content', array( $this, 'mark_post_links' ), 12 );
+		Hook_Registry::add_filter( 'the_excerpt', array( $this, 'mark_post_links' ), 12 );
 		Hook_Registry::add_filter( 'the_content', array( $this, 'process_content' ), 999 );
 		Hook_Registry::add_filter( 'the_excerpt', array( $this, 'process_content' ), 999 );
 		Hook_Registry::add_filter( 'widget_block_content', array( $this, 'process_widget_content' ), 999, 3 );
@@ -77,7 +106,37 @@ class Content_Processor {
 	}
 
 	/**
+	 * Stamp the links of an overridden post, so that HTML appended later does not inherit its overrides.
+	 *
+	 * Runs after blocks and shortcodes. Links already owned by a nested post content pass are left alone.
+	 *
+	 * @since 1.8.0
+	 * @param string $content Post content or excerpt.
+	 * @return string Content with stamped links.
+	 */
+	public function mark_post_links( $content ) {
+		if ( empty( $content ) || ! $this->is_post_type_enabled() || ! array_filter( self::get_post_overrides( get_the_ID() ) ) ) {
+			return $content;
+		}
+
+		$token     = self::get_exclusion_token();
+		$processor = new \WP_HTML_Tag_Processor( $content );
+
+		while ( $processor->next_tag( array( 'tag_name' => 'A' ) ) ) {
+			if ( empty( $processor->get_attribute( 'href' ) ) || in_array( $token, array( $processor->get_attribute( 'data-wzlw-override' ), $processor->get_attribute( 'data-wzlw-default' ), $processor->get_attribute( 'data-wzlw-token' ) ), true ) ) {
+				continue;
+			}
+			$processor->set_attribute( 'data-wzlw-own', $token );
+		}
+
+		return $processor->get_updated_html();
+	}
+
+	/**
 	 * Process content to add accessibility features.
+	 *
+	 * Post overrides apply only to links stamped by mark_post_links(), so a direct caller that
+	 * skips it gets the site-wide behaviour.
 	 *
 	 * @since 1.0.0
 	 * @param string $content                 Content to process.
@@ -94,9 +153,13 @@ class Content_Processor {
 			return $content;
 		}
 
+		// Menus, widgets, comments and template parts must not inherit the current post's overrides.
+		$overrides = self::get_post_overrides( $external_content ? 0 : get_the_ID() );
+
 		// Load fresh settings on each content processing.
 		$this->settings    = wzlw_get_settings();
 		$warnings_disabled = wzlw_is_disabled_for_current_user();
+		$has_disabled_link = false;
 		$rules             = Link_Rules::get_rules( $this->settings );
 
 		// Use WP_HTML_Tag_Processor to parse links.
@@ -151,6 +214,10 @@ class Content_Processor {
 				continue;
 			}
 
+			$token  = self::get_exclusion_token();
+			$is_own = $token === $processor->get_attribute( 'data-wzlw-own' );
+			$processor->remove_attribute( 'data-wzlw-own' );
+
 			$href = $processor->get_attribute( 'href' );
 
 			// Skip if no href.
@@ -158,18 +225,57 @@ class Content_Processor {
 				continue;
 			}
 
+			// A later pass must not reprocess a link owned by a post with an override.
+			if ( $token === $processor->get_attribute( 'data-wzlw-override' ) ) {
+				continue;
+			}
+
+			// The marker of an earlier pass counts even if the configured rel attributes have since added "ugc".
+			$is_suppressed = $token === $processor->get_attribute( 'data-wzlw-disabled' )
+				|| ( ! $this->untrusted_source
+					&& $token !== $processor->get_attribute( 'data-wzlw-token' )
+					&& $this->class_attribute_has_any( $processor->get_attribute( 'class' ), array( self::SKIP_CLASS ) )
+					&& ! in_array( 'ugc', preg_split( '/\s+/', strtolower( (string) $processor->get_attribute( 'rel' ) ) ), true ) );
+
+			foreach ( array( 'data-wzlw-override', 'data-wzlw-disabled', 'data-wzlw-force-modal' ) as $attribute ) {
+				$processor->remove_attribute( $attribute );
+			}
+
+			// A default post's links stay open to later passes, but never take another post's override.
+			if ( $token !== $processor->get_attribute( 'data-wzlw-default' ) ) {
+				$processor->remove_attribute( 'data-wzlw-default' );
+			}
+			if ( ! $external_content ) {
+				$processor->set_attribute( array_filter( $overrides ) ? 'data-wzlw-override' : 'data-wzlw-default', $token );
+			}
+
+			$check_href    = Link_Rules::normalize_href( $href );
+			$link_disabled = $is_suppressed || ( $is_own && 'disable' === $overrides['warnings'] );
+
+			if ( $link_disabled ) {
+				$has_disabled_link = true;
+				$processor->set_attribute( 'data-wzlw-disabled', $token );
+				foreach ( array( 'data-wzlw-url', 'data-wzlw-external', 'data-wzlw-blank', 'data-wzlw-download', 'data-wzlw-redirect-url' ) as $attribute ) {
+					$processor->remove_attribute( $attribute );
+				}
+			}
+
+			$link_type = $is_own && $this->is_web_link( $check_href ) ? $overrides['link_type'] : '';
+
 			// Determine if link should be processed.
-			$is_affiliate = $affiliate_depth > 0 || $this->link_has_affiliate_class( $processor );
-			$is_forced    = $is_affiliate || $force_external_depth > 0 || $this->link_has_force_external_class( $processor );
-			$check_href   = Link_Rules::normalize_href( $href );
-			$rule         = Link_Rules::match( $check_href, $this->site_host, $rules );
-			$rule_method  = ( $rule && 'exclude' !== $rule['action'] ) ? $rule['action'] : '';
-			$is_excluded  = ! $is_forced && '' === $rule_method && ( null !== $rule || $this->is_excluded_domain( $check_href ) );
-			$is_external  = $is_forced || ( ! $is_excluded && $this->is_external_link( $check_href ) );
-			$is_download  = ! $is_excluded && ( $is_external || 'external' !== ( $this->settings['download_scope'] ?? 'all' ) ) && $this->is_download_link( $check_href );
+			$is_affiliate = 'affiliate' === $link_type || $affiliate_depth > 0 || $this->link_has_affiliate_class( $processor );
+			$is_forced    = 'external' === $link_type || $is_affiliate || $force_external_depth > 0 || $this->link_has_force_external_class( $processor );
+			if ( $is_affiliate && 'none' !== ( $this->settings['affiliate_disclosure_position'] ?? 'none' ) ) {
+				$processor->set_attribute( 'data-wzlw-affiliate', $token );
+			}
+			$rule        = Link_Rules::match( $check_href, $this->site_host, $rules );
+			$rule_method = ( $rule && 'exclude' !== $rule['action'] ) ? $rule['action'] : '';
+			$is_excluded = ! $is_forced && '' === $rule_method && ( null !== $rule || $this->is_excluded_domain( $check_href ) );
+			$is_external = $is_forced || ( ! $is_excluded && $this->is_external_link( $check_href ) );
+			$is_download = ! $is_excluded && ( $is_external || 'external' !== ( $this->settings['download_scope'] ?? 'all' ) ) && $this->is_download_link( $check_href );
 
 			// Users with warnings disabled keep the link classification but get no rule method.
-			if ( $warnings_disabled ) {
+			if ( $warnings_disabled || $link_disabled ) {
 				$rule_method = '';
 			}
 
@@ -212,11 +318,20 @@ class Content_Processor {
 
 			// A matching rule sets this link's own warning method. Users with warnings
 			// disabled get none: only the screen reader text for new-tab links remains.
-			$warning_method = $warnings_disabled ? 'none' : ( $this->settings['warning_method'] ?? 'none' );
+			$warning_method = $warnings_disabled || $link_disabled ? 'none' : ( $this->settings['warning_method'] ?? 'none' );
 			if ( '' !== $rule_method ) {
 				$warning_method = $rule_method;
 				$processor->set_attribute( 'data-wzlw-rule', $rule['id'] );
 				$processor->set_attribute( 'data-wzlw-method', $rule_method );
+			}
+
+			// A forced modal replaces the method, with an icon only if the link would have had one.
+			if ( $is_own && 'force_modal' === $overrides['warnings'] && ! $warnings_disabled && ! $link_disabled ) {
+				$warning_method = in_array( $warning_method, array( 'inline', 'inline_modal', 'inline_redirect' ), true ) ? 'inline_modal' : 'modal';
+				$processor->set_attribute( 'data-wzlw-method', $warning_method );
+				$processor->set_attribute( 'data-wzlw-force-modal', $token );
+				$processor->remove_attribute( 'data-wzlw-redirect-url' );
+				self::$needs_modal = true;
 			}
 
 			// Add data attributes for JavaScript handling.
@@ -259,7 +374,7 @@ class Content_Processor {
 			if ( $is_download ) {
 				$new_classes[] = 'wzlw-download';
 			}
-			if ( $skip_depth > 0 || $warnings_disabled ) {
+			if ( $skip_depth > 0 || $warnings_disabled || $link_disabled ) {
 				$new_classes = array_merge( $new_classes, $this->parse_class_setting( 'no_icon_class', 'wzlw-no-icon' ) );
 			}
 			$processor->set_attribute( 'class', $this->merge_classes( $processor->get_attribute( 'class' ), $new_classes ) );
@@ -273,13 +388,61 @@ class Content_Processor {
 		// For users with warnings disabled, every processed link carries the no-icon class,
 		// so an inline pass adds only the screen reader text for new-tab links.
 		$inline_methods = array( 'inline', 'inline_modal', 'inline_redirect' );
-		if ( $warnings_disabled || in_array( $this->settings['warning_method'] ?? 'none', $inline_methods, true ) || Link_Rules::uses_action( $inline_methods, $rules ) ) {
+		if ( $warnings_disabled || $has_disabled_link || in_array( $this->settings['warning_method'] ?? 'none', $inline_methods, true ) || Link_Rules::uses_action( $inline_methods, $rules ) ) {
 			$this->method_override = $warnings_disabled ? 'inline' : '';
 			$processed_content     = $this->add_visual_indicators( $processed_content );
 			$this->method_override = '';
 		}
 
 		return $processed_content;
+	}
+
+	/**
+	 * Get the whitelisted link warning overrides of a post.
+	 *
+	 * @since 1.8.0
+	 * @param int|false $post_id Post ID.
+	 * @return array{warnings: string, link_type: string} Empty strings mean the default.
+	 */
+	public static function get_post_overrides( $post_id ) {
+		$overrides = array(
+			'warnings'  => '',
+			'link_type' => '',
+		);
+
+		if ( ! $post_id ) {
+			return $overrides;
+		}
+
+		foreach ( self::POST_OVERRIDES as $key => $allowed ) {
+			$value = get_post_meta( $post_id, '_wzlw_' . $key, true );
+			if ( in_array( $value, $allowed, true ) ) {
+				$overrides[ $key ] = $value;
+			}
+		}
+
+		return $overrides;
+	}
+
+	/**
+	 * Check whether the modal is needed for a link that forces it.
+	 *
+	 * @since 1.8.0
+	 * @return bool True if a processed link forces the modal.
+	 */
+	public static function needs_modal() {
+		return self::$needs_modal;
+	}
+
+	/**
+	 * Check whether an href is a web page or file, not a fragment or another scheme such as mailto:.
+	 *
+	 * @since 1.8.0
+	 * @param string $href Normalized href.
+	 * @return bool True for http, https and relative URLs.
+	 */
+	private function is_web_link( $href ) {
+		return 0 !== strpos( $href, '#' ) && ! preg_match( '/^(?!https?:)[a-z][a-z0-9+.\-]*:/i', $href );
 	}
 
 	/**
@@ -632,8 +795,11 @@ class Content_Processor {
 		// A rule can give a link its own method; only inline methods get an indicator.
 		$link_method    = $tag->get_attribute( 'data-wzlw-method' );
 		$warning_method = is_string( $link_method ) && '' !== $link_method ? $link_method : ( $this->settings['warning_method'] ?? 'none' );
+		$is_disabled    = self::get_exclusion_token() === $tag->get_attribute( 'data-wzlw-disabled' );
 		if ( '' !== $this->method_override ) {
 			$warning_method = $this->method_override;
+		} elseif ( $is_disabled ) {
+			$warning_method = 'inline';
 		}
 		if ( ! in_array( $warning_method, array( 'inline', 'inline_modal', 'inline_redirect' ), true ) ) {
 			return $link_html;
@@ -654,7 +820,7 @@ class Content_Processor {
 			$link_classes      = preg_split( '/\s+/', trim( $class_attr_match[1], " \t\n\r\0\x0B" ) );
 			$has_no_icon_class = is_array( $link_classes ) && ! empty( array_intersect( $no_icon_classes, $link_classes ) );
 		}
-		if ( $has_no_icon_class ) {
+		if ( $has_no_icon_class || $is_disabled ) {
 			return $has_target ? str_ireplace( '</a>', $this->get_screen_reader_text() . '</a>', $marked_html ) : $link_html;
 		}
 

@@ -285,7 +285,7 @@ Release date: 30 December 2026
 **Fixed**
 
 * Pressing Enter in the setup wizard went back a step instead of forward.
-* Use the browser prompt when a redirect link cannot be signed and the dialog script is unavailable.
+* Links to a specific settings tab opened the first tab instead.
 
 = 1.7.3 =
 

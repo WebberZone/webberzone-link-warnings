@@ -835,7 +835,8 @@ class Content_Processor {
 		}
 
 		$is_download = (bool) preg_match( '/\bclass=["\'][^"\']*\bwzlw-download\b[^"\']*["\']/i', $link_html );
-		$indicator   = $this->get_visual_indicator( $is_download, $has_target );
+		$is_external = (bool) preg_match( '/\bclass=["\'][^"\']*\bwzlw-external\b[^"\']*["\']/i', $link_html );
+		$indicator   = $this->get_visual_indicator( $is_download, $has_target, $is_external );
 
 		if ( empty( $indicator ) ) {
 			return $link_html;
@@ -953,9 +954,10 @@ class Content_Processor {
 	 * @since 1.0.0
 	 * @param bool $is_download Whether the link points to a configured download extension.
 	 * @param bool $has_target  Whether the link opens in a new tab.
+	 * @param bool $is_external Whether the link is external.
 	 * @return string Indicator HTML.
 	 */
-	private function get_visual_indicator( $is_download = false, $has_target = true ) {
+	private function get_visual_indicator( $is_download = false, $has_target = true, $is_external = false ) {
 		$visual             = $this->settings['visual_indicator'] ?? 'icon';
 		$screen_reader_text = $has_target ? $this->get_screen_reader_text() : '';
 
@@ -972,7 +974,15 @@ class Content_Processor {
 		if ( 'icon' === $visual || 'both' === $visual ) {
 			// Icon is added via CSS ::before pseudo-element using CSS variable.
 			$icon_class = $is_download ? 'wzlw-icon wzlw-download-icon' : 'wzlw-icon';
-			$indicator .= '<span class="' . $icon_class . '" aria-hidden="true"></span>';
+			// New-tab links have screen reader text; on same-tab links the icon is the only cue.
+			$label = '';
+			if ( ! $has_target && $is_download ) {
+				$label = __( 'Download', 'webberzone-link-warnings' );
+			} elseif ( ! $has_target && $is_external ) {
+				$label = __( 'External link', 'webberzone-link-warnings' );
+			}
+			$a11y       = '' === $label ? 'aria-hidden="true"' : 'role="img" aria-label="' . esc_attr( $label ) . '"';
+			$indicator .= '<span class="' . $icon_class . '" ' . $a11y . '></span>';
 		}
 
 		if ( 'text' === $visual || 'both' === $visual ) {

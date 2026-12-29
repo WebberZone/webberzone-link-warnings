@@ -18,8 +18,18 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 $wzlw_has_theme_header = file_exists( trailingslashit( get_stylesheet_directory() ) . 'header.php' ) || file_exists( trailingslashit( get_template_directory() ) . 'header.php' ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound
 
+$wzlw_wrapper = 'main';
+
 if ( $wzlw_has_theme_header ) {
+	ob_start();
 	get_header();
+	$wzlw_header = (string) ob_get_clean(); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound
+	echo $wzlw_header; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+
+	// Some themes open the main landmark in header.php.
+	if ( preg_match( '/<main[\s>]|role=["\']main["\']/i', $wzlw_header ) ) {
+		$wzlw_wrapper = 'div';
+	}
 } else {
 	?>
 	<!DOCTYPE html>
@@ -34,7 +44,7 @@ if ( $wzlw_has_theme_header ) {
 	<?php
 }
 ?>
-<div class="wzlw-redirect-container">
+<<?php echo tag_escape( $wzlw_wrapper ); ?> class="wzlw-redirect-container">
 	<div class="wzlw-redirect-content">
 		<div class="wzlw-redirect-icon">
 			<svg width="64" height="64" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -85,12 +95,16 @@ if ( $wzlw_has_theme_header ) {
 				'<span class="wzlw-countdown-number">' . esc_html( $wzlw_countdown_str ) . '</span>'
 			);
 			?>
-			<p class="wzlw-redirect-countdown" data-countdown="<?php echo esc_attr( $wzlw_countdown_str ); ?>" aria-live="polite">
+			<p class="wzlw-redirect-countdown" data-countdown="<?php echo esc_attr( $wzlw_countdown_str ); ?>">
 				<?php echo wp_kses( $wzlw_countdown_markup, array( 'span' => array( 'class' => true ) ) ); ?>
 			</p>
+			<button type="button" class="wzlw-redirect-stop">
+				<?php esc_html_e( 'Stop automatic redirect', 'webberzone-link-warnings' ); ?>
+			</button>
+			<p class="wzlw-redirect-status" role="status" data-stopped="<?php esc_attr_e( 'Automatic redirect stopped.', 'webberzone-link-warnings' ); ?>"></p>
 		<?php endif; ?>
 	</div>
-</div>
+</<?php echo tag_escape( $wzlw_wrapper ); ?>>
 <?php
 $wzlw_has_theme_footer = file_exists( trailingslashit( get_stylesheet_directory() ) . 'footer.php' ) || file_exists( trailingslashit( get_template_directory() ) . 'footer.php' ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound
 

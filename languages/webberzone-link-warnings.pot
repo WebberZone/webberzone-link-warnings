@@ -8,7 +8,7 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-29T14:58:13+00:00\n"
+"POT-Creation-Date: 2026-12-29T18:47:35+00:00\n"
 "Project-Id-Version: WebberZone Link Warnings 1.8.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/webberzone-link-warnings\n"
 "X-Domain: webberzone-link-warnings\n"
@@ -562,7 +562,7 @@ msgid "Text displayed next to links (when text indicator is enabled)."
 msgstr ""
 
 #: includes/admin/class-settings.php:562
-#: includes/class-content-processor.php:979
+#: includes/class-content-processor.php:989
 #: includes/class-frontend-handler.php:133
 msgid "(opens in new window)"
 msgstr ""
@@ -576,9 +576,9 @@ msgid "Hidden text for screen readers."
 msgstr ""
 
 #: includes/admin/class-settings.php:569
-#: includes/class-content-processor.php:993
-#: includes/class-content-processor.php:1005
-#: includes/class-frontend-handler.php:134
+#: includes/class-content-processor.php:1003
+#: includes/class-content-processor.php:1015
+#: includes/class-frontend-handler.php:136
 msgid "Opens in a new window"
 msgstr ""
 
@@ -595,7 +595,7 @@ msgid "Title shown in the modal dialog."
 msgstr ""
 
 #: includes/admin/class-settings.php:584
-#: includes/class-frontend-handler.php:135
+#: includes/class-frontend-handler.php:137
 msgid "You are leaving this site"
 msgstr ""
 
@@ -608,7 +608,7 @@ msgid "Message shown in the modal dialog."
 msgstr ""
 
 #: includes/admin/class-settings.php:591
-#: includes/class-frontend-handler.php:136
+#: includes/class-frontend-handler.php:138
 msgid "You are about to visit an external website. Continue?"
 msgstr ""
 
@@ -621,7 +621,7 @@ msgid "Title shown when a visitor follows a link to a configured downloadable fi
 msgstr ""
 
 #: includes/admin/class-settings.php:598
-#: includes/class-frontend-handler.php:137
+#: includes/class-frontend-handler.php:139
 msgid "You are about to download a file"
 msgstr ""
 
@@ -634,7 +634,7 @@ msgid "Message shown when a visitor follows a link to a configured downloadable 
 msgstr ""
 
 #: includes/admin/class-settings.php:605
-#: includes/class-frontend-handler.php:138
+#: includes/class-frontend-handler.php:140
 msgid "This link will download a file. Continue?"
 msgstr ""
 
@@ -647,8 +647,8 @@ msgid "Text for the continue button."
 msgstr ""
 
 #: includes/admin/class-settings.php:612
-#: includes/class-frontend-handler.php:139
-#: includes/class-frontend-handler.php:186
+#: includes/class-frontend-handler.php:141
+#: includes/class-frontend-handler.php:188
 msgid "Continue"
 msgstr ""
 
@@ -661,8 +661,8 @@ msgid "Text for the cancel button."
 msgstr ""
 
 #: includes/admin/class-settings.php:619
-#: includes/class-frontend-handler.php:140
-#: includes/class-frontend-handler.php:185
+#: includes/class-frontend-handler.php:142
+#: includes/class-frontend-handler.php:187
 msgid "Cancel"
 msgstr ""
 
@@ -719,7 +719,7 @@ msgid "Label for the \"Don't show again\" checkbox in the modal."
 msgstr ""
 
 #: includes/admin/class-settings.php:659
-#: includes/class-frontend-handler.php:165
+#: includes/class-frontend-handler.php:167
 msgid "Don't show this warning again"
 msgstr ""
 
@@ -994,34 +994,53 @@ msgstr ""
 msgid "Follow us"
 msgstr ""
 
-#: includes/class-frontend-handler.php:171
+#: includes/class-content-processor.php:980
+#: includes/class-frontend-handler.php:135
+msgid "Download"
+msgstr ""
+
+#: includes/class-content-processor.php:982
+#: includes/class-frontend-handler.php:134
+msgid "External link"
+msgstr ""
+
+#: includes/class-frontend-handler.php:173
 msgid "Close dialog"
 msgstr ""
 
-#: includes/class-frontend-handler.php:177
+#: includes/class-frontend-handler.php:179
 msgid "External URL:"
 msgstr ""
 
-#: includes/templates/redirect-screen.php:48
+#: includes/class-redirect-handler.php:390
+#: includes/templates/redirect-screen.php:58
 msgid "Leaving this site"
 msgstr ""
 
-#: includes/templates/redirect-screen.php:57
+#: includes/templates/redirect-screen.php:67
 msgid "Destination:"
 msgstr ""
 
-#: includes/templates/redirect-screen.php:69
+#: includes/templates/redirect-screen.php:79
 msgid "Continue to site"
 msgstr ""
 
-#: includes/templates/redirect-screen.php:73
+#: includes/templates/redirect-screen.php:83
 msgid "Go back"
 msgstr ""
 
 #. translators: %s: countdown number
-#: includes/templates/redirect-screen.php:81
+#: includes/templates/redirect-screen.php:91
 #, php-format
 msgid "Redirecting automatically in %s seconds..."
+msgstr ""
+
+#: includes/templates/redirect-screen.php:102
+msgid "Stop automatic redirect"
+msgstr ""
+
+#: includes/templates/redirect-screen.php:104
+msgid "Automatic redirect stopped."
 msgstr ""
 
 #: includes/util/class-icon-helper.php:33

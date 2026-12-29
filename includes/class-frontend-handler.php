@@ -131,6 +131,8 @@ class Frontend_Handler {
 				'linkAttributesAffiliate'   => wp_parse_list( $settings['link_attributes_affiliate'] ?? array() ),
 				'visualIndicator'           => $settings['visual_indicator'] ?? 'icon',
 				'indicatorText'             => $settings['indicator_text'] ?? __( '(opens in new window)', 'webberzone-link-warnings' ),
+				'externalLabel'             => __( 'External link', 'webberzone-link-warnings' ),
+				'downloadLabel'             => __( 'Download', 'webberzone-link-warnings' ),
 				'screenReaderText'          => $settings['screen_reader_text'] ?? __( 'Opens in a new window', 'webberzone-link-warnings' ),
 				'modalTitle'                => $settings['modal_title'] ?? __( 'You are leaving this site', 'webberzone-link-warnings' ),
 				'modalMessage'              => $settings['modal_message'] ?? __( 'You are about to visit an external website. Continue?', 'webberzone-link-warnings' ),

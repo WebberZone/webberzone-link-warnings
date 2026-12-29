@@ -565,7 +565,7 @@ namespace {
 		settings( array( 'warning_method' => 'inline' ) );
 		foreach ( array( '<span class="wzlw-icon" style="display:none"></span>', '<span class="wzlw-text" style="display:none"></span>' ) as $forged ) {
 			$html = process( '<a data-wzlw-indicator="guess" href="https://outside.test/forged/">go' . $forged . '</a>' );
-			expect( 1 === substr_count( $html, '<span class="wzlw-icon" aria-hidden="true"></span>' ), 'Forged indicator markup suppressed the indicator: ' . $html );
+			expect( 1 === substr_count( $html, '<span class="wzlw-icon" role="img" aria-label="External link"></span>' ), 'Forged indicator markup suppressed the indicator: ' . $html );
 		}
 		settings( array( 'warning_method' => 'inline', 'visual_indicator' => 'none' ) );
 		$html = process( '<a target="_blank" href="https://outside.test/forged/">go<span class="screen-reader-text" hidden>x</span></a>' );

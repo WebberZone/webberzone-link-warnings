@@ -21,7 +21,7 @@ Clicking a processed link opens an interstitial page when the warning method is 
 2. When a user clicks a processed link, the frontend JavaScript navigates to the signed `external-redirect/` URL. Server-processed external content also receives signed URLs. The browser requests signatures through AJAX for links that PHP did not process or whose signatures need regeneration.
 3. On `template_redirect`, the plugin validates the signed destination URL and renders the redirect template.
 4. A separate JavaScript file (`redirect.js`) starts a countdown timer when the screen is allowed to redirect automatically. When the countdown reaches zero, the browser redirects to the destination.
-5. If the user clicks anywhere on the page (except the “Continue to site” button) or presses any key (except Tab), the automatic countdown is canceled.
+5. If the user clicks anywhere on the page (except the “Continue to site” button) or presses any key, the automatic countdown is canceled.
 
 The countdown only runs when `Redirect_Handler::allows_countdown()` approves it. A confirm-only signature never counts down. A full signature for a same-site destination is eligible for a countdown when **Redirect Countdown** is greater than zero and the template retains the countdown element. For an external destination, the screen counts down only for visitors who arrive from a page on this site, as reported by the `Sec-Fetch-Site` header (`same-origin`) or, in browsers without it, the `Referer` header. Opened from an email, a bookmark, or another site, the screen waits for the visitor to click Continue.
 
@@ -129,9 +129,11 @@ get_header();
     <p><a href="<?php echo esc_url( wp_get_referer() ? wp_get_referer() : home_url() ); ?>">Go back</a></p>
 
     <?php if ( $countdown > 0 ) : ?>
-        <p class="wzlw-redirect-countdown" aria-live="polite">
+        <p class="wzlw-redirect-countdown">
             Redirecting automatically in <span class="wzlw-countdown-number"><?php echo esc_html( $countdown ); ?></span> seconds...
         </p>
+        <button type="button" class="wzlw-redirect-stop">Stop automatic redirect</button>
+        <p class="wzlw-redirect-status" role="status" data-stopped="Automatic redirect stopped."></p>
     <?php endif; ?>
 </div>
 <?php
@@ -139,6 +141,8 @@ get_footer();
 ```
 
 The countdown JavaScript targets `.wzlw-countdown-number` to update the displayed number. If you remove or rename this class, `redirect.js` returns before starting the timer. Automatic redirection stops as well.
+
+Keep `.wzlw-redirect-stop` and `.wzlw-redirect-status` so visitors can stop the countdown with a button and hear that it stopped. When it stops, the text in `data-stopped` appears in the status element and the countdown is hidden.
 
 ## Countdown behavior
 
@@ -159,8 +163,9 @@ Set **Redirect Countdown** to `0` in the plugin settings. The countdown element 
 
 The countdown is canceled automatically if the user:
 
+- Clicks **Stop automatic redirect**.
 - Clicks anywhere on the page (except the “Continue to site” link).
-- Presses any key except Tab.
+- Presses any key, including Tab.
 
 This prevents the redirect from firing while the user is interacting with the page.
 
@@ -170,7 +175,7 @@ The plugin enqueues the following assets on the redirect page only:
 
 | Handle | File | Purpose |
 | --- | --- | --- |
-| `wzlw-redirect` (CSS) | `includes/assets/css/redirect.css` | Page layout, card, buttons, countdown animation. |
+| `wzlw-redirect` (CSS) | `includes/assets/css/redirect.css` | Page layout, card, and buttons. |
 | `wzlw-redirect` (JS) | `includes/assets/js/redirect.js` | Countdown timer and auto-redirect logic. |
 
 Both assets respect `SCRIPT_DEBUG` (loading unminified versions when enabled) and `is_rtl()` (loading RTL stylesheets when appropriate).

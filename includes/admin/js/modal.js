@@ -55,7 +55,8 @@
 			element.addEventListener('click', closeModal);
 		});
 		modalContinue.addEventListener('click', handleContinue);
-		modal.addEventListener('keydown', handleKeydown);
+		// On the document: a click on the dialog text moves focus to the body.
+		document.addEventListener('keydown', handleKeydown);
 	}
 
 	// ─── DOM scan ─────────────────────────────────────────────────────────────
@@ -194,7 +195,7 @@
 			if (isInlineMethod) {
 				// Indicators from a page cached before the token are kept as presentation, not trusted.
 				const existing = getExistingIndicators(link);
-				const indicator = buildIndicatorHtml(!!(warningsDisabled || inNoIconWrapper || hasNoIconClass || existing.visual), hasTarget && !existing.screenReader, isDownload, !hasVisibleText(link));
+				const indicator = buildIndicatorHtml(!!(warningsDisabled || inNoIconWrapper || hasNoIconClass || existing.visual), hasTarget && !existing.screenReader, isDownload, !hasVisibleText(link), isExternal);
 				if (indicator) {
 					link.insertAdjacentHTML('beforeend', indicator);
 				}
@@ -648,9 +649,10 @@
 	 * @param {boolean} hasTarget True when the link has target="_blank".
 	 * @param {boolean} isDownload True when the link points to a configured download extension.
 	 * @param {boolean} iconOnly   True when the link has no visible text.
+	 * @param {boolean} isExternal True when the link is external.
 	 * @return {string}
 	 */
-	function buildIndicatorHtml(suppress, hasTarget, isDownload, iconOnly) {
+	function buildIndicatorHtml(suppress, hasTarget, isDownload, iconOnly, isExternal) {
 		const srText = settings.screenReaderText || '';
 		const srSpan = srText && hasTarget ? '<span class="screen-reader-text">' + escHtml(srText) + '</span>' : '';
 
@@ -668,7 +670,15 @@
 
 		if ('icon' === visual || 'both' === visual) {
 			const iconClass = isDownload ? 'wzlw-icon wzlw-download-icon' : 'wzlw-icon';
-			html += '<span class="' + iconClass + '" aria-hidden="true"></span>';
+			// New-tab links have screen reader text; on same-tab links the icon is the only cue.
+			let label = '';
+			if (!hasTarget && isDownload) {
+				label = settings.downloadLabel;
+			} else if (!hasTarget && isExternal) {
+				label = settings.externalLabel;
+			}
+			const a11y = label ? 'role="img" aria-label="' + escHtml(label) + '"' : 'aria-hidden="true"';
+			html += '<span class="' + iconClass + '" ' + a11y + '></span>';
 		}
 		if ('text' === visual || 'both' === visual) {
 			html += '<span class="wzlw-text" aria-hidden="true">' + escHtml(settings.indicatorText || '') + '</span>';
@@ -701,6 +711,12 @@
 	 */
 	function getExistingIndicators(link) {
 		const icons = ['<span class="wzlw-icon" aria-hidden="true"></span>', '<span class="wzlw-icon wzlw-download-icon" aria-hidden="true"></span>'];
+		if (settings.externalLabel) {
+			icons.push('<span class="wzlw-icon" role="img" aria-label="' + escText(settings.externalLabel) + '"></span>');
+		}
+		if (settings.downloadLabel) {
+			icons.push('<span class="wzlw-icon wzlw-download-icon" role="img" aria-label="' + escText(settings.downloadLabel) + '"></span>');
+		}
 		const text = '<span class="wzlw-text" aria-hidden="true">' + escText(settings.indicatorText || '') + '</span>';
 		const srText = '<span class="screen-reader-text">' + escText(settings.screenReaderText || '') + '</span>';
 		const children = Array.from(link.children || []).map(function (child) { return child.outerHTML; });
@@ -1131,11 +1147,19 @@
 	 * @param {KeyboardEvent} e Keyboard event.
 	 */
 	function handleKeydown(e) {
+		if (modal.hasAttribute('hidden')) {
+			return;
+		}
 		if ('Escape' === e.key) {
 			closeModal();
 			return;
 		}
 		if ('Tab' === e.key) {
+			if (!modal.contains(document.activeElement)) {
+				e.preventDefault();
+				(e.shiftKey ? lastFocusable : firstFocusable).focus();
+				return;
+			}
 			if (e.shiftKey) {
 				if (document.activeElement === firstFocusable) {
 					e.preventDefault();

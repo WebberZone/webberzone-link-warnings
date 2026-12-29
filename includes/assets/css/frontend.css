@@ -128,17 +128,6 @@ a.wzlw-no-icon .wzlw-icon {
 	}
 }
 
-@media (prefers-reduced-motion: reduce) {
-	.wzlw-modal-container {
-		animation: none;
-	}
-
-	.wzlw-modal-close-btn,
-	.wzlw-modal-button {
-		transition: none;
-	}
-}
-
 .wzlw-modal-close-btn {
 	position: absolute;
 	top: 0.75rem;
@@ -321,5 +310,16 @@ a.wzlw-no-icon .wzlw-icon {
 
 	.wzlw-modal-button {
 		width: 100%;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.wzlw-modal-container {
+		animation: none;
+	}
+
+	.wzlw-modal-close-btn,
+	.wzlw-modal-button {
+		transition: none;
 	}
 }

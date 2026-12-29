@@ -276,11 +276,13 @@ Release date: 30 December 2026
 * Affiliate disclosure notice at the top, bottom, or before the first affiliate link.
 * Post meta box to disable warnings, force the modal, or treat links as external or affiliate.
 * Block editor link options: Suppress link warning and Treat as external link.
+* Stop automatic redirect button on the redirect screen.
 
 **Changed**
 
 * The setup wizard shows options for the selected warning method, including download scope.
 * The setup wizard is always available at Settings > Link Warnings Setup.
+* Pressing Tab on the redirect screen now stops the countdown.
 
 **Fixed**
 
@@ -289,6 +291,11 @@ Release date: 30 December 2026
 * Pressing Enter in the setup wizard went back a step instead of forward.
 * Links to a specific settings tab opened the first tab instead.
 * Some settings screen text could not be translated.
+* Screen readers got no cue on the icons of same-tab external and download links.
+* Escape stopped closing the warning modal after a click inside it.
+* The redirect screen had faint text and animations that ignored reduced motion settings.
+* The redirect screen lacked a descriptive tab title and main content area.
+* Screen readers could announce the redirect countdown every second.
 
 = Earlier versions =
 
@@ -297,4 +304,4 @@ For the changelog of earlier versions, please refer to the [releases page on Git
 == Upgrade Notice ==
 
 = 1.8.0 =
-Adds per-post and per-link warning overrides and an optional affiliate disclosure notice, off by default. Fixes a 404 on the redirect screen after activation; if you still see it, save the plugin settings once.
+Adds per-post and per-link warning overrides and an optional affiliate disclosure, off by default. Improves accessibility and fixes a redirect screen 404; if you still see the 404, save the plugin settings once.

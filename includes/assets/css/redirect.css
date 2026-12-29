@@ -24,7 +24,7 @@ body:has(.wzlw-redirect-container) .widget-area {
 :root {
 	--wzlw-color-text: #3a3a3a;
 	--wzlw-color-text-muted: #666;
-	--wzlw-color-text-subtle: #757575;
+	--wzlw-color-text-subtle: #666;
 	--wzlw-color-surface: #fff;
 	--wzlw-color-page-bg: #fafbfc;
 	--wzlw-color-surface-muted: #f9fafb;
@@ -73,18 +73,6 @@ body:has(.wzlw-redirect-container) .widget-area {
 	to {
 		opacity: 1;
 		transform: translateY(0);
-	}
-}
-
-@media (prefers-reduced-motion: reduce) {
-
-	.wzlw-redirect-content,
-	.wzlw-redirect-countdown {
-		animation: none;
-	}
-
-	.wzlw-redirect-button {
-		transition: none;
 	}
 }
 
@@ -143,7 +131,6 @@ body:has(.wzlw-redirect-container) .widget-area {
 	font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
 	word-break: break-all;
 	color: var(--wzlw-color-text-subtle);
-	opacity: 0.8;
 }
 
 .wzlw-redirect-actions {
@@ -252,17 +239,6 @@ body:has(.wzlw-redirect-container) .widget-area {
 	margin: 0;
 	font-size: 0.875rem;
 	color: var(--wzlw-color-text-subtle);
-	animation: wzlw-countdown-pulse 1s ease-in-out infinite;
-}
-
-@keyframes wzlw-countdown-pulse {
-	0%, 100% {
-		opacity: 1;
-	}
-
-	50% {
-		opacity: 0.6;
-	}
 }
 
 .wzlw-countdown-number {
@@ -301,5 +277,50 @@ body:has(.wzlw-redirect-container) .widget-area {
 	.wzlw-redirect-button {
 		width: 100%;
 		justify-content: center;
+	}
+}
+
+.wzlw-redirect-content button.wzlw-redirect-stop,
+.wzlw-redirect-content button.wzlw-redirect-stop:hover,
+.wzlw-redirect-content button.wzlw-redirect-stop:focus {
+	margin-top: 0.5rem;
+	padding: 0.25rem 0.5rem;
+	border: 0 !important;
+	background: transparent !important;
+	box-shadow: none;
+	color: var(--wzlw-color-link) !important;
+	font-size: 0.875rem;
+	text-decoration: underline;
+	cursor: pointer;
+}
+
+.wzlw-redirect-content button.wzlw-redirect-stop:focus-visible {
+	outline: 3px solid var(--wzlw-color-link);
+	outline-offset: 2px;
+}
+
+.wzlw-redirect-content button.wzlw-redirect-stop[hidden],
+.wzlw-redirect-content .wzlw-redirect-countdown[hidden] {
+	display: none;
+}
+
+.wzlw-redirect-status {
+	margin: 0.5rem 0 0;
+	font-size: 0.875rem;
+	color: var(--wzlw-color-text-subtle);
+}
+
+.wzlw-redirect-status:empty {
+	margin: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+	.wzlw-redirect-content {
+		animation: none;
+	}
+
+	.wzlw-redirect-button {
+		transition: none;
 	}
 }

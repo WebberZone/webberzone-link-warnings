@@ -50,8 +50,9 @@
 	background-color: var(--wzlw-icon-background, transparent);
 	line-height: 1;
 	vertical-align: middle;
-	font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
-		Oxygen-Sans, Ubuntu, Cantarell, "Helvetica Neue", sans-serif;
+	font-family:
+		-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen-Sans,
+		Ubuntu, Cantarell, "Helvetica Neue", sans-serif;
 	padding: 0.125em 0.25em;
 	border-radius: 2px;
 }
@@ -126,17 +127,6 @@ a.wzlw-no-icon .wzlw-icon {
 	to {
 		opacity: 1;
 		transform: translateY(0);
-	}
-}
-
-@media (prefers-reduced-motion: reduce) {
-	.wzlw-modal-container {
-		animation: none;
-	}
-
-	.wzlw-modal-close-btn,
-	.wzlw-modal-button {
-		transition: none;
 	}
 }
 
@@ -322,5 +312,16 @@ a.wzlw-no-icon .wzlw-icon {
 
 	.wzlw-modal-button {
 		width: 100%;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.wzlw-modal-container {
+		animation: none;
+	}
+
+	.wzlw-modal-close-btn,
+	.wzlw-modal-button {
+		transition: none;
 	}
 }

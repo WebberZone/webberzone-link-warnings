@@ -383,6 +383,15 @@ class Redirect_Handler {
 		$parsed_url = wp_parse_url( $destination );
 		$domain     = isset( $parsed_url['host'] ) ? (string) $parsed_url['host'] : '';
 
+		// Late, so SEO plugins do not replace it with the site name.
+		add_filter(
+			'pre_get_document_title',
+			static function () {
+				return __( 'Leaving this site', 'webberzone-link-warnings' ) . ' - ' . wp_strip_all_tags( get_bloginfo( 'name', 'display' ) );
+			},
+			999
+		);
+
 		$template = $this->get_redirect_template_path();
 		if ( ! empty( $template ) && file_exists( $template ) ) {
 			include $template;

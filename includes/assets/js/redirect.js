@@ -77,8 +77,24 @@
 	 * Cancel automatic redirect.
 	 */
 	function cancelRedirect() {
-		if (countdownInterval) {
-			clearInterval(countdownInterval);
+		if (!countdownInterval) {
+			return;
+		}
+		clearInterval(countdownInterval);
+		countdownInterval = null;
+
+		// Custom templates may not have these elements.
+		const text = document.querySelector('.wzlw-redirect-countdown');
+		const button = document.querySelector('.wzlw-redirect-stop');
+		const status = document.querySelector('.wzlw-redirect-status');
+		if (status) {
+			status.textContent = status.getAttribute('data-stopped');
+			if (text) {
+				text.hidden = true;
+			}
+		}
+		if (button && button !== document.activeElement) {
+			button.hidden = true;
 		}
 	}
 
@@ -89,13 +105,18 @@
 			return;
 		}
 		cancelRedirect();
+
+		// A hidden button cannot keep focus, so move to the next action.
+		const button = e.target.closest('.wzlw-redirect-stop');
+		const next = document.querySelector('.wzlw-redirect-continue');
+		if (button && next) {
+			next.focus();
+			button.hidden = true;
+		}
 	});
 
 	document.addEventListener('keydown', function (e) {
-		// Cancel on any key press except Tab.
-		if ('Tab' !== e.key) {
-			cancelRedirect();
-		}
+		cancelRedirect();
 	});
 
 	// Initialize when DOM is ready.

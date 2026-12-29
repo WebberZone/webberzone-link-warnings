@@ -59,6 +59,12 @@ namespace {
 	function get_post_type() {
 		return 'post';
 	}
+	function get_the_ID() {
+		return 1;
+	}
+	function get_post_meta( $post_id, $key, $single = false ) {
+		return $GLOBALS['wzlw_test_meta'][ $key ] ?? '';
+	}
 
 	require dirname( __DIR__ ) . '/includes/autoloader.php';
 	require dirname( __DIR__ ) . '/includes/options-api.php';
@@ -99,6 +105,16 @@ namespace {
 	add_filter( 'the_content', 'wpautop', 10 );
 	add_filter( 'the_content', 'do_shortcode', 11 );
 	add_shortcode(
+		'wzlw_test_nested',
+		static function () {
+			$meta                      = $GLOBALS['wzlw_test_meta'];
+			$GLOBALS['wzlw_test_meta'] = array();
+			$html                      = apply_filters( 'the_content', '<a href="https://nested.test/">nested</a><a href="/nested/">internal</a>' );
+			$GLOBALS['wzlw_test_meta'] = $meta;
+			return $html;
+		}
+	);
+	add_shortcode(
 		'wzlw_test_form',
 		static function () {
 			return '<textarea>text</textarea>';
@@ -118,6 +134,7 @@ namespace {
 		$GLOBALS['wzlw_test_is_admin'] = false;
 		$GLOBALS['wzlw_test_roles']    = array();
 		$GLOBALS['wzlw_test_is_rest']  = false;
+		$GLOBALS['wzlw_test_meta']     = array();
 		Options_API::flush_cache();
 	}
 	function is_valid_url( $url ) {
@@ -394,6 +411,14 @@ namespace {
 		$html = process( '<a href="https://outside.test/new" target="_blank">new</a><a href="https://outside.test/same">same</a><a href="https://rule.test/" target="_blank">rule</a>' );
 		expect( 2 === substr_count( $html, 'class="screen-reader-text"' ), 'New-tab links lost their screen reader text for a user with warnings disabled: ' . $html );
 		expect( false === strpos( $html, 'wzlw-icon' ) && false === strpos( $html, 'data-wzlw-url' ) && false === strpos( $html, 'data-wzlw-method' ), 'A user with warnings disabled still got warnings.' );
+
+		settings( array( 'warning_method' => 'inline_modal', 'no_icon_class' => '', 'link_attributes_external' => array( 'ugc' ), 'link_rules' => rules( array( array( 'rule.test', 'modal' ) ) ) ) );
+		$GLOBALS['wzlw_test_meta'] = array( '_wzlw_warnings' => 'force_modal' );
+		$skipped                   = '<a class="wzlw-skip-warning" href="https://rule.test/" target="_blank">skip</a>';
+		$html                      = apply_filters( 'render_block', process( $skipped ), array( 'blockName' => 'core/template-part' ) );
+		expect( 1 === substr_count( $html, 'class="screen-reader-text"' ) && false === strpos( $html, 'wzlw-icon' ) && false === strpos( $html, 'data-wzlw-url' ) && false === strpos( $html, 'data-wzlw-method' ), 'A suppressed link still warns: ' . $html );
+		$untrusted = apply_filters( 'comment_text', $skipped, null, array() ) . process( str_replace( '<a ', '<a rel="ugc" ', $skipped ) );
+		expect( 2 === substr_count( $untrusted, 'data-wzlw-url' ), 'Untrusted content suppressed a warning: ' . $untrusted );
 	};
 	$tests['target=_blank is matched case-insensitively'] = static function () {
 		settings();
@@ -793,6 +818,64 @@ namespace {
 		settings();
 		$html = process( "<a class='wzlw-no-icon' href='https://outside.test/' target='_blank'>test</a>" );
 		expect( false === strpos( $html, 'class="wzlw-icon"' ) && 1 === substr_count( $html, 'class="screen-reader-text"' ), 'Single-quoted no-icon link lost its screen-reader text.' );
+	};
+
+	$tests['a post can disable warnings for every link in it'] = static function () {
+		settings( array( 'warning_method' => 'inline_modal', 'link_rules' => rules( array( array( 'rule.test', 'modal' ) ) ) ) );
+		$GLOBALS['wzlw_test_meta'] = array( '_wzlw_warnings' => 'disable' );
+		$content = '<a href="https://rule.test/" target="_blank">rule</a><a href="/internal/">internal</a>';
+		$html    = apply_filters( 'render_block', process( $content ), array( 'blockName' => 'core/template-part' ) );
+		$token   = Content_Processor::get_exclusion_token();
+		expect( 2 === substr_count( $html, 'data-wzlw-disabled="' . $token . '"' ), 'A link lacks the disabled marker: ' . $html );
+		expect( false === strpos( $html, 'wzlw-icon' ) && false === strpos( $html, 'data-wzlw-url' ) && false === strpos( $html, 'data-wzlw-method' ), 'A disabled post still warns: ' . $html );
+		expect( 1 === substr_count( $html, 'class="screen-reader-text"' ), 'The new-tab screen reader text is wrong: ' . $html );
+		expect( false === strpos( apply_filters( 'comment_text', $content, null, array() ), 'data-wzlw-disabled' ), 'A comment inherited the post override.' );
+
+		$append = static function ( $html ) {
+			return $html . '<a data-wzlw-own="guess" href="https://appended.test/">appended</a>';
+		};
+		add_filter( 'the_content', $append, 20 );
+		$html = process( '<a href="https://outer.test/">outer</a> [wzlw_test_nested]' );
+		remove_filter( 'the_content', $append, 20 );
+		$html = apply_filters( 'render_block', $html, array( 'blockName' => 'core/template-part' ) );
+		expect( 1 === substr_count( $html, 'data-wzlw-disabled' ) && false === strpos( $html, 'data-wzlw-own' ), 'The override leaked or a stamp was left: ' . $html );
+		foreach ( array( 'https://nested.test/', 'https://appended.test/' ) as $href ) {
+			expect( 'true' === link_attributes( $html, $href )['data-wzlw-external'], 'A link outside the post lost its warning: ' . $href );
+		}
+
+		foreach ( array( array(), array( '_wzlw_warnings' => 'disable' ) ) as $meta ) {
+			$GLOBALS['wzlw_test_meta'] = $meta;
+			$html                      = process( '<div class="wzlw-force-external-wrapper">[wzlw_test_nested]</div>' );
+			expect( 'true' === link_attributes( $html, '/nested/' )['data-wzlw-external'] && false === strpos( $html, 'data-wzlw-disabled' ), 'A wrapper around embedded post content was lost: ' . $html );
+		}
+	};
+	$tests['a post can force the modal'] = static function () {
+		settings( array( 'warning_method' => 'redirect', 'excluded_domains' => 'trusted.test', 'link_rules' => rules( array( array( 'rule.test', 'inline' ) ) ) ) );
+		$GLOBALS['wzlw_test_meta'] = array( '_wzlw_warnings' => 'force_modal' );
+		$html  = process( '<a href="https://rule.test/">rule</a><a href="https://trusted.test/">trusted</a>' );
+		$html  = apply_filters( 'render_block', $html, array( 'blockName' => 'core/template-part' ) );
+		$rule  = link_attributes( $html, 'https://rule.test/' );
+		$other = link_attributes( $html, 'https://trusted.test/' );
+		expect( 'inline_modal' === $rule['data-wzlw-method'] && 'rule0' === $rule['data-wzlw-rule'] && 1 === substr_count( $html, 'class="wzlw-icon"' ), 'The forced modal lost the rule or its icon: ' . $html );
+		expect( 1 === substr_count( $html, 'data-wzlw-force-modal' ) && false === strpos( $html, 'data-wzlw-redirect-url' ), 'Wrong links were forced: ' . $html );
+		expect( null === $other['data-wzlw-url'], 'An excluded domain was forced.' );
+		expect( Content_Processor::needs_modal(), 'The modal would not be printed.' );
+
+		settings( array( 'warning_method' => 'inline', 'link_rules' => rules( array( array( 'rule.test', 'modal' ) ) ) ) );
+		$GLOBALS['wzlw_test_meta'] = array( '_wzlw_warnings' => 'force_modal' );
+		$html                      = process( '<a href="https://rule.test/">rule</a>' );
+		expect( 'modal' === link_attributes( $html, 'https://rule.test/' )['data-wzlw-method'] && false === strpos( $html, 'wzlw-icon' ), 'A forced modal added an icon: ' . $html );
+	};
+	$tests['a post can treat every web link as affiliate'] = static function () {
+		settings( array( 'excluded_domains' => 'trusted.test', 'link_attributes_affiliate' => array( 'sponsored' ) ) );
+		$GLOBALS['wzlw_test_meta'] = array( '_wzlw_link_type' => 'affiliate' );
+		$html = process( '<a href="/go/">go</a><a href="https://trusted.test/">trusted</a><a href="#top">top</a><a href="mailto:a@b.test">mail</a>' );
+		$html = apply_filters( 'render_block', $html, array( 'blockName' => 'core/template-part' ) );
+		foreach ( array( '/go/', 'https://trusted.test/' ) as $href ) {
+			$link = link_attributes( $html, $href );
+			expect( 'true' === $link['data-wzlw-external'] && 'sponsored' === $link['rel'] && null === $link['data-wzlw-excluded'], 'Link was not treated as affiliate: ' . $html );
+		}
+		expect( null === link_attributes( $html, '#top' )['rel'] && null === link_attributes( $html, 'mailto:a@b.test' )['rel'], 'A non-web link was treated as affiliate.' );
 	};
 
 	// Registered last: REST_REQUEST is a constant and cannot be unset for later tests.

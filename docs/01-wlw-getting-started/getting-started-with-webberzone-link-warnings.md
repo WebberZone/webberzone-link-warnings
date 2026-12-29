@@ -56,6 +56,24 @@ On first activation, an admin notice appears offering a guided setup wizard. It 
 
 You can dismiss the wizard at any time and configure settings manually.
 
+## Override warnings for a post
+
+In the post editor, the **Link Warnings** box has two settings:
+
+- **Warnings**: use the site settings, disable warnings, or force the modal.
+- **Treat links as**: use the site settings, external, or affiliate.
+
+They apply to the post's content on its own page. Archive and blog listings follow the site settings. Anyone who can edit the post can change them.
+
+## Override warnings for a single link
+
+In the block editor, place the cursor in a link and open the toolbar's **More** menu:
+
+- **Suppress link warning** turns off the warning, redirect, and icon for that link.
+- **Treat as external link** applies your external link settings to it.
+
+Select the option again to remove it.
+
 ## Manual configuration
 
 All settings are available at **Settings > Link Warnings**. The settings page is organized into four tabs:
@@ -69,7 +87,7 @@ See the [Settings Reference](https://webberzone.com/support/knowledgebase/webber
 
 ## How content processing works
 
-WebberZone Link Warnings does not modify your stored content. It filters rendered output using the `the_content` and `the_excerpt` hooks at priority 999, which means it runs after most other content filters.
+WebberZone Link Warnings does not modify your stored content when it processes links. Only the block editor link options save classes to a post. It filters rendered output using the `the_content` and `the_excerpt` hooks at priority 999, which means it runs after most other content filters.
 
 For each `<a>` tag in the output, the plugin:
 
@@ -109,4 +127,4 @@ The plugin uses WordPress’s native `WP_HTML_Tag_Processor` class for HTML pars
 
 ## What happens on deactivation
 
-Deactivating the plugin deletes the `wzlw_activation_redirect` transient, flushes the rewrite rules cache, and clears the object cache. Your content is unaffected: links return to their original rendered state because the plugin never modifies stored content.
+Deactivating the plugin deletes the `wzlw_activation_redirect` transient, flushes the rewrite rules cache, and clears the object cache. Your content is unaffected: links return to their original rendered state. Classes added with the block editor link options stay in the post.

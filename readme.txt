@@ -252,7 +252,7 @@ No. The plugin only alters rendered output. Your stored content remains unchange
 
 = What happens if I deactivate the plugin? =
 
-Your links return to their original state. The plugin doesn't modify your content in the database — it only changes how links are displayed.
+Your links return to their original state. The plugin changes how links are displayed, not your stored content. Classes you added to links with the editor options stay in the post.
 
 = Where do I report security bugs found in this plugin? =
 
@@ -264,6 +264,13 @@ Please report security bugs found in the source code of the WebberZone Link Warn
 2. Modal dialog warning before navigation
 
 == Changelog ==
+
+= 1.8.0 =
+
+**Added**
+
+* Post meta box to disable warnings, force the modal, or treat links as external or affiliate.
+* Block editor link options: Suppress link warning and Treat as external link.
 
 = 1.7.4 =
 

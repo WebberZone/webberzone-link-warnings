@@ -284,6 +284,7 @@ Release date: 30 December 2026
 
 **Fixed**
 
+* The redirect screen returned a 404 error after plugin activation until settings were saved.
 * Pressing Enter in the setup wizard went back a step instead of forward.
 * Links to a specific settings tab opened the first tab instead.
 * Some settings screen text could not be translated.

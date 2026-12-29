@@ -108,10 +108,8 @@ class Activator {
 	 * @since 1.0.0
 	 */
 	public static function single_activate() {
-		// Flush rewrite rules.
-		global $wp_rewrite;
-		$wp_rewrite->init();
-		flush_rewrite_rules();
+		// Rules rebuild on the next request, after `init` has registered the redirect endpoint.
+		delete_option( 'rewrite_rules' );
 
 		// Set a transient to trigger potential future wizard redirect (30-second expiry).
 		set_transient( 'wzlw_activation_redirect', true, 30 );

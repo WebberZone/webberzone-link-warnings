@@ -1,6 +1,7 @@
 <?php
 
 namespace WebberZone\Link_Warnings\Admin {
+	function delete_option( $name ) {}
 	function flush_rewrite_rules() {}
 	function set_transient( ...$args ) {}
 }

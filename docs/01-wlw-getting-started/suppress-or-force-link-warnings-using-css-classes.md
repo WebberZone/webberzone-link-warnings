@@ -61,6 +61,10 @@ Switch to the **Text** tab and add `class="wzlw-no-icon"` to the `<a>` tag by ha
 
 Look for a CSS Class or Custom Class field on the element or section. Enter `wzlw-no-icon-wrapper` on the section/column to suppress all links inside it.
 
+## Suppress the whole warning on a link
+
+Add the `wzlw-skip-warning` class to a link to turn off its modal, redirect, and icon. The block editor's **Suppress link warning** option adds it for you. This class cannot be renamed and is ignored in comments and on `rel="ugc"` links.
+
 ## Force-external classes: Make internal links behave like external ones
 
 Use these when a link points to your own domain, but should still show a warning. This is common for affiliate redirect links, gateway pages, or any URL on your domain that actually takes the visitor away from your site.

@@ -49,8 +49,8 @@ class Settings_Wizard extends Settings_Wizard_API {
 			'steps'               => $this->get_wizard_steps(),
 			'translation_strings' => $this->get_translation_strings(),
 			'page_slug'           => 'wzlw_wizard',
-			'hide_when_completed' => true,
-			'show_in_menu'        => false,
+			'hide_when_completed' => false,
+			'show_in_menu'        => true,
 			'menu_args'           => array(
 				'parent'     => 'options-general.php',
 				'capability' => 'manage_options',
@@ -103,55 +103,50 @@ class Settings_Wizard extends Settings_Wizard_API {
 			'enabled_post_types',
 		);
 
-		$modal_keys = array(
-			'modal_title',
-			'modal_message',
-			'download_modal_title',
-			'download_modal_message',
-			'modal_continue_text',
-			'modal_cancel_text',
-			'modal_frequency',
-			'modal_frequency_days',
-			'modal_frequency_scope',
-			'modal_dismiss_text',
-		);
+		$defaults     = Settings::get_defaults();
+		$method       = wzlw_get_option( 'warning_method', $defaults['warning_method'] );
+		$extensions   = (string) wzlw_get_option( 'download_extensions', $defaults['download_extensions'] );
+		$downloads    = '' !== trim( $extensions, " \t\n\r," );
+		$display_keys = $downloads ? array( 'download_scope' ) : array();
+		$description  = __( 'Customize your chosen warning.', 'webberzone-link-warnings' );
 
-		$content_keys = array(
-			'visual_indicator',
-			'indicator_text',
-			'screen_reader_text',
-		);
+		if ( $downloads ) {
+			$description .= ' ' . __( 'Download warnings can cover files on your own site as well as external sites, including downloads linked from menus, widgets, comments, and template parts.', 'webberzone-link-warnings' );
+		}
 
-		$redirect_keys = array(
-			'redirect_message',
-			'redirect_countdown',
-		);
+		if ( in_array( $method, array( 'inline', 'inline_modal', 'inline_redirect' ), true ) ) {
+			array_push( $display_keys, 'visual_indicator', 'indicator_text', 'screen_reader_text' );
+		}
+
+		if ( in_array( $method, array( 'modal', 'inline_modal' ), true ) ) {
+			array_push( $display_keys, 'modal_title', 'modal_message' );
+
+			if ( $downloads ) {
+				array_push( $display_keys, 'download_modal_title', 'download_modal_message' );
+			}
+
+			array_push( $display_keys, 'modal_continue_text', 'modal_cancel_text' );
+		}
+
+		if ( in_array( $method, array( 'redirect', 'inline_redirect' ), true ) ) {
+			array_push( $display_keys, 'redirect_message', 'redirect_countdown' );
+		}
 
 		$steps = array(
-			'welcome'  => array(
+			'welcome' => array(
 				'title'       => __( 'Welcome to WebberZone Link Warnings', 'webberzone-link-warnings' ),
 				'description' => __( 'Thank you for installing WebberZone Link Warnings! This wizard will help you configure the essential settings to make your external links accessible and user-friendly.', 'webberzone-link-warnings' ),
 				'settings'    => array(),
 			),
-			'general'  => array(
+			'general' => array(
 				'title'       => __( 'General Settings', 'webberzone-link-warnings' ),
-				'description' => __( 'Choose how to warn users about external links and which links should be processed.', 'webberzone-link-warnings' ),
+				'description' => __( 'Choose a warning method and link scope. Warnings can also appear in menus, widgets, comments, and template parts.', 'webberzone-link-warnings' ),
 				'settings'    => $this->build_step_settings( $general_keys, $all_settings ),
 			),
-			'content'  => array(
-				'title'       => __( 'Visual Indicators', 'webberzone-link-warnings' ),
-				'description' => __( 'Configure visual indicators and screen reader text for accessibility.', 'webberzone-link-warnings' ),
-				'settings'    => $this->build_step_settings( $content_keys, $all_settings ),
-			),
-			'modal'    => array(
-				'title'       => __( 'Modal Dialog', 'webberzone-link-warnings' ),
-				'description' => __( 'Customize the modal dialog text and buttons.', 'webberzone-link-warnings' ),
-				'settings'    => $this->build_step_settings( $modal_keys, $all_settings ),
-			),
-			'redirect' => array(
-				'title'       => __( 'Redirect Screen', 'webberzone-link-warnings' ),
-				'description' => __( 'Configure the redirect screen message.', 'webberzone-link-warnings' ),
-				'settings'    => $this->build_step_settings( $redirect_keys, $all_settings ),
+			'content' => array(
+				'title'       => __( 'Warning Presentation', 'webberzone-link-warnings' ),
+				'description' => $description,
+				'settings'    => $this->build_step_settings( $display_keys, $all_settings ),
 			),
 		);
 
@@ -194,7 +189,7 @@ class Settings_Wizard extends Settings_Wizard_API {
 	public function get_translation_strings() {
 		return array(
 			'page_title'      => __( 'WebberZone Link Warnings Setup Wizard', 'webberzone-link-warnings' ),
-			'menu_title'      => __( 'Setup Wizard', 'webberzone-link-warnings' ),
+			'menu_title'      => __( 'Link Warnings Setup', 'webberzone-link-warnings' ),
 			'next_step'       => __( 'Next Step', 'webberzone-link-warnings' ),
 			'previous_step'   => __( 'Previous Step', 'webberzone-link-warnings' ),
 			'finish_setup'    => __( 'Finish Setup', 'webberzone-link-warnings' ),

@@ -272,6 +272,11 @@ Please report security bugs found in the source code of the WebberZone Link Warn
 * Post meta box to disable warnings, force the modal, or treat links as external or affiliate.
 * Block editor link options: Suppress link warning and Treat as external link.
 
+**Changed**
+
+* The setup wizard shows options for the selected warning method, including download scope.
+* The setup wizard is always available at Settings > Link Warnings Setup.
+
 = 1.7.4 =
 
 **Fixed**

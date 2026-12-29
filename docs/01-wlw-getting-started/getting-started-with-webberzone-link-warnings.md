@@ -44,17 +44,13 @@ To activate across a multisite network:
 wp plugin install webberzone-link-warnings --activate-network
 ```
 
-## First-run wizard
+## Setup wizard
 
-On first activation, an admin notice appears offering a guided setup wizard. It runs through five sequential steps:
+On first activation, a welcome notice offers the setup wizard. You can run it again at any time from **Settings > Link Warnings Setup**. It has three steps:
 
 1. **Welcome**: introduction and the option to skip the wizard.
-2. **General Settings**: warning method and link scope.
-3. **Visual Indicators**: icon, text, both, or screen-reader-only, plus screen reader text.
-4. **Modal Dialog**: title, message, button text, modal frequency, and dismissal scope.
-5. **Redirect Screen**: message and countdown duration.
-
-You can dismiss the wizard at any time and configure settings manually.
+2. **General Settings**: warning method, link scope, and post types.
+3. **Warning Presentation**: the options for the warning method you chose. When download extensions are configured, it also shows **Download Warning Scope**. Downloads on your own site receive warnings by default; choose **Download links to external sites only** to leave them alone.
 
 ## Override warnings for a post
 

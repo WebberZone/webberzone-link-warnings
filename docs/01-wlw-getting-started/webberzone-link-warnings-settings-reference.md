@@ -100,9 +100,7 @@ Most page caches skip logged-in users. If yours caches pages for logged-in users
 
 The Display tab is divided into four sections: Affiliate Disclosure, Inline Indicators, Modal Dialog, and Redirect Screen.
 
-**Inline Indicators**
-
-These settings control the visual indicators appended to processed links. They apply when the warning method includes an inline component (`inline`, `inline_modal`, or `inline_redirect`).
+**Affiliate Disclosure**
 
 ## Disclosure Position
 
@@ -113,12 +111,12 @@ Adds an affiliate disclosure notice to post content that has at least one affili
 | `none` | Do not show |
 | `top` | Top of the content |
 | `before_link` | Before the first affiliate link |
-| `bottom` | Directly after the post text, above anything other plugins add below it |
+| `bottom` | Bottom of the content |
 
 **Default:** `none`
 **Setting key:** `affiliate_disclosure_position`
 
-The notice appears on the post's own page, for enabled post types. It does not appear on blog or archive listings, or in feeds, excerpts, widgets, or menus. **Before the first affiliate link** places it above the outermost block that holds the link, so a link inside a Group or Columns block puts the notice above the whole block. To hide it on one post, set **Affiliate disclosure** to **Disable** in the **Link Warnings** box.
+The notice appears on the post's own page, for enabled post types. It does not appear on blog or archive listings, or in feeds, excerpts, widgets, or menus. **Before the first affiliate link** places it above the outermost block that holds the link, so a link inside a Group or Columns block puts the notice above the whole block. **Bottom of the content** places it directly after the post text, above anything other plugins add below it. To hide the notice on one post, set **Affiliate disclosure** to **Disable** in the **Link Warnings** box. See [Add an affiliate disclosure notice](https://webberzone.com/support/knowledgebase/add-an-affiliate-disclosure/).
 
 ## Disclosure Text
 
@@ -126,6 +124,10 @@ The text of the notice. Basic HTML, such as a link to your disclosure policy, is
 
 **Default:** This post contains affiliate links. We may earn a commission if you buy through them, at no extra cost to you.
 **Setting key:** `affiliate_disclosure_text`
+
+**Inline Indicators**
+
+These settings control the visual indicators appended to processed links. They apply when the warning method includes an inline component (`inline`, `inline_modal`, or `inline_redirect`).
 
 ## Visual Indicator
 

@@ -369,6 +369,22 @@ $settings = \WebberZone\Link_Warnings\Options_API::get_settings_with_defaults();
 
 Call this after `init` because the merged-default path builds translated field definitions.
 
+## Post overrides
+
+The **Link Warnings** box saves these post meta keys. A missing or empty value means the site setting applies.
+
+| Meta key | Values |
+| --- | --- |
+| `_wzlw_warnings` | `disable`, `force_modal` |
+| `_wzlw_link_type` | `external`, `affiliate` |
+| `_wzlw_disclosure` | `disable` |
+
+`\WebberZone\Link_Warnings\Content_Processor::get_post_overrides( $post_id )` returns the `warnings` and `link_type` values, with an empty string for the default.
+
+Overrides apply to singular views of enabled post types. The plugin marks a post's own links at priority 12 on `the_content` and `the_excerpt`, then processes them at priority 999. Code that calls `process_content()` directly gets the site-wide behavior.
+
+The affiliate disclosure filters `the_content` at priority 9, to record where the post text ends when the position is at the bottom, and at priority 1000, to add the notice.
+
 ## JavaScript objects
 
 ### `wzlwSettings`
@@ -397,6 +413,11 @@ These attributes describe processed links. Treat them as plugin-managed output r
 | `data-wzlw-excluded` | Per-request token preserving a PHP exclusion in the browser scan. |
 | `data-wzlw-token` | Per-request token paired with `wzlw-processed` to identify PHP-processed markup. |
 | `data-wzlw-indicator` | Per-request token that prevents duplicate indicator insertion during repeated PHP processing. |
+| `data-wzlw-override` | Per-request token on links owned by a post with an override. |
+| `data-wzlw-default` | Per-request token that stops an outer post's override applying to embedded content. |
+| `data-wzlw-disabled` | Per-request token on a link whose warning is suppressed. |
+| `data-wzlw-force-modal` | Per-request token on a link that must show the modal dialog. |
+| `data-wzlw-affiliate` | Per-request token on affiliate links while the disclosure is turned on. |
 | `data-wzlw-signing` | Temporary browser marker while an AJAX signing request is pending. |
 
 Cached markup without the current token is classified again. Matching existing indicator markup can prevent duplicate presentation, but never skips classification or click warnings.

@@ -270,6 +270,7 @@ Please report security bugs found in the source code of the WebberZone Link Warn
 = 1.8.0 =
 
 Release date: 30 December 2026
+Release post: https://webberzone.com/announcements/link-warnings-v1-8/
 
 **Added**
 

@@ -5,7 +5,7 @@ Donate link: https://ajaydsouza.com/donate/
 Requires at least: 6.6
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.8.0
+Stable tag: 1.8.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -267,6 +267,17 @@ Please report security bugs found in the source code of the WebberZone Link Warn
 
 == Changelog ==
 
+= 1.8.1 =
+
+**Security**
+
+* Restricted the setup notice and its dismissal to administrators with `manage_options`.
+
+**Fixed**
+
+* Network activation could leave subsequent operations using the wrong site.
+* Site context was not restored when activation or deactivation callbacks threw an exception.
+
 = 1.8.0 =
 
 Release date: 30 December 2026
@@ -304,5 +315,5 @@ For the changelog of earlier versions, please refer to the [releases page on Git
 
 == Upgrade Notice ==
 
-= 1.8.0 =
-Adds per-post and per-link warning overrides and an optional affiliate disclosure, off by default. Improves accessibility and fixes a redirect screen 404; if you still see the 404, save the plugin settings once.
+= 1.8.1 =
+Maintenance and security hardening release. Restricts setup notice dismissal to site administrators and restores site context after network activation and deactivation.

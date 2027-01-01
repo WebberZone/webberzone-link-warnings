@@ -221,6 +221,10 @@ class Settings_Wizard extends Settings_Wizard_API {
 	 * @since 1.0.0
 	 */
 	public function register_wizard_notice() {
+		if ( ! current_user_can( 'manage_options' ) ) {
+			return;
+		}
+
 		// Check if wizard should be shown.
 		$show_wizard = get_transient( 'wzlw_show_wizard_activation_redirect' ) || get_option( 'wzlw_show_wizard', false );
 

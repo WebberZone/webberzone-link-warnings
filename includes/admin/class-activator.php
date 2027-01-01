@@ -70,12 +70,12 @@ class Activator {
 
 			foreach ( $sites as $site ) {
 				switch_to_blog( (int) $site->blog_id );
-				self::single_activate();
+				try {
+					self::single_activate();
+				} finally {
+					restore_current_blog();
+				}
 			}
-
-			// Switch back to the current blog.
-			restore_current_blog();
-
 		} else {
 			self::single_activate();
 		}
@@ -98,8 +98,11 @@ class Activator {
 		}
 
 		switch_to_blog( $blog );
-		self::single_activate();
-		restore_current_blog();
+		try {
+			self::single_activate();
+		} finally {
+			restore_current_blog();
+		}
 	}
 
 	/**

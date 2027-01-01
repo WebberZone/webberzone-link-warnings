@@ -40,8 +40,11 @@ class Deactivator {
 
 			foreach ( $sites as $site ) {
 				switch_to_blog( (int) $site->blog_id );
-				self::single_deactivate();
-				restore_current_blog();
+				try {
+					self::single_deactivate();
+				} finally {
+					restore_current_blog();
+				}
 			}
 		} else {
 			self::single_deactivate();
